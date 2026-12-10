@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>mfobs.utils &mdash; modflow-obs 0.post109.dev0+g0acc151 documentation</title>
+  <title>mfobs.utils &mdash; modflow-obs 0.post119.dev0+g20eaa00 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/plot_directive.css" />
@@ -14,9 +14,9 @@
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=9e968a66"></script>
-      <script src="../../_static/doctools.js?v=9bcbadda"></script>
-      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/documentation_options.js?v=2472e380"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
       <script src="../../_static/copybutton.js?v=f281be69"></script>
       <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -97,9 +97,9 @@
            <div itemprop="articleBody">
              
   <h1>Source code for mfobs.utils</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""</span>
 <span class="sd">Miscellaneous utilities</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">inspect</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">pprint</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
@@ -109,103 +109,258 @@
 <div class="viewcode-block" id="fill_nats">
 <a class="viewcode-back" href="../../api/mfobs.utils.html#mfobs.utils.fill_nats">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">fill_nats</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">perioddata</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Fill in NaT (not a time) values with</span>
+<span class="w">    </span><span class="sd">"""Fill in NaT (not a time) values with</span>
 <span class="sd">    corresponding date for that stress period.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    df : DataFrame</span>
-<span class="sd">        Observation data. Must have &#39;datetime&#39; column</span>
-<span class="sd">        with date and &#39;per&#39; column with stress period.</span>
+<span class="sd">        Observation data. Must have 'datetime' column</span>
+<span class="sd">        with date and 'per' column with stress period.</span>
 <span class="sd">    perioddata : DataFrame</span>
 <span class="sd">        Perioddata table produced by modflow-setup. Must have</span>
-<span class="sd">        &#39;per&#39; column and &#39;start_datetime&#39; column.</span>
+<span class="sd">        'per' column and 'start_datetime' column.</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    Operates on perioddata in-place.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">period_start_datetimes</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span><span class="n">perioddata</span><span class="p">[</span><span class="s1">&#39;start_datetime&#39;</span><span class="p">])</span>
-    <span class="n">start_datetimes</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">perioddata</span><span class="p">[</span><span class="s1">&#39;per&#39;</span><span class="p">],</span> <span class="n">period_start_datetimes</span><span class="p">))</span>
+<span class="sd">    """</span>
+    <span class="n">period_start_datetimes</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span><span class="n">perioddata</span><span class="p">[</span><span class="s1">'start_datetime'</span><span class="p">])</span>
+    <span class="n">start_datetimes</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">perioddata</span><span class="p">[</span><span class="s1">'per'</span><span class="p">],</span> <span class="n">period_start_datetimes</span><span class="p">))</span>
     <span class="n">datetime</span> <span class="o">=</span> <span class="p">[</span><span class="n">start_datetimes</span><span class="p">[</span><span class="n">per</span><span class="p">]</span> <span class="k">if</span> <span class="n">pd</span><span class="o">.</span><span class="n">isnull</span><span class="p">(</span><span class="n">dt</span><span class="p">)</span> <span class="k">else</span> <span class="n">dt</span>
-                <span class="k">for</span> <span class="n">per</span><span class="p">,</span> <span class="n">dt</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s1">&#39;per&#39;</span><span class="p">],</span> <span class="n">df</span><span class="p">[</span><span class="s1">&#39;datetime&#39;</span><span class="p">])]</span>
-    <span class="n">df</span><span class="p">[</span><span class="s1">&#39;datetime&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">datetime</span></div>
+                <span class="k">for</span> <span class="n">per</span><span class="p">,</span> <span class="n">dt</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s1">'per'</span><span class="p">],</span> <span class="n">df</span><span class="p">[</span><span class="s1">'datetime'</span><span class="p">])]</span>
+    <span class="n">df</span><span class="p">[</span><span class="s1">'datetime'</span><span class="p">]</span> <span class="o">=</span> <span class="n">datetime</span></div>
 
 
 
 <div class="viewcode-block" id="set_period_start_end_dates">
 <a class="viewcode-back" href="../../api/mfobs.utils.html#mfobs.utils.set_period_start_end_dates">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">set_period_start_end_dates</span><span class="p">(</span><span class="n">perioddata</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Ensure that the start and end dates for consecutive periods are consistent </span>
-<span class="sd">    but don&#39;t overlap. For example given two consecutive periods start dates of </span>
-<span class="sd">    3/1/2020 and 4/1/2020, we want the end dates should be 3/31/2020 and 4/30/2020,</span>
-<span class="sd">    so that a selection in pandas with :meth:`pandas.DataFrame.loc` doesn&#39;t include</span>
-<span class="sd">    values from the next period.</span>
+<span class="w">    </span><span class="sd">"""Fix potentially malformed perioddata</span>
+<span class="sd">    </span>
+<span class="sd">     - Ensure that the start and end dates for consecutive transient periods or timesteps are consistent </span>
+<span class="sd">       but don't overlap. For example given consecutive periods start dates of </span>
+<span class="sd">       3/1/2020, 4/1/2020, 5/1/2020, we want the end dates of the first two periods to be </span>
+<span class="sd">       3/31/2020 and 4/30/2020, so that a selection in pandas with :meth:`pandas.DataFrame.loc` doesn't include</span>
+<span class="sd">       values from the next period. In other words, the end dates are inclusive. An end date of 4/30/2020</span>
+<span class="sd">       includes all of that day up to midnight, but not into 5/1/2020.</span>
+<span class="sd">     - Overlapping start_datetimes, defined as transient start_datetimes that are less than or equal to the</span>
+<span class="sd">       previous start_datetime (e.g., two transient periods both starting on 1/1/2020), raise an error,</span>
+<span class="sd">       regardless of whether an end_datetime column is supplied.</span>
+<span class="sd">     - Gaps between transient periods are closed by moving the earlier end date to the day before the next start.</span>
+<span class="sd">     - If successive transient stress periods overlap</span>
+<span class="sd">       (e.g., 3/1/2020 -&gt; 4/1/2020 and 3/15/2020 -&gt; 4/15/2020), set the overlapping end</span>
+<span class="sd">       dates to a day before the next start date.</span>
+<span class="sd">     - If an (elapsed) 'time' column is supplied, treat that as definitive, and adjust transient start_datetimes</span>
+<span class="sd">       and end_datetimes accordingly. Values in the time column are assumed to be model (MODFLOW)</span>
+<span class="sd">       time at the end of the current stress period or timestep. MODFLOW time includes time lengths assigned</span>
+<span class="sd">       to steady-state stress periods. If perioddata has an index named 'time' instead of a 'time' column,</span>
+<span class="sd">       the index is copied to a 'time' column and treated as such.</span>
+
+<span class="sd">       - Period lengths are the differences between successive times (the first period's length is its time).</span>
+<span class="sd">         No period (transient or steady-state) can have zero length; repeated times, or a first time &lt;= 0,</span>
+<span class="sd">         raise an error before any other processing.</span>
+<span class="sd">       - In determining start_datetime(s), preceding steady-state periods are not considered;</span>
+<span class="sd">         the input start_datetime for any transient period following a steady-state period is always used.</span>
+<span class="sd">       - Other transient start_datetimes are computed as the previous transient start plus the</span>
+<span class="sd">         previous transient period's length.</span>
+<span class="sd">       - Only the first input start date, steady-state period start dates, and transient start dates following</span>
+<span class="sd">         steady-state periods are kept. Input end dates for transient periods are ignored.</span>
+<span class="sd">       - Transient end_datetimes are determined from the start_datetime + period or timestep length - 1 day.</span>
+
+<span class="sd">     - Otherwise, if no 'time' column is supplied, a time column is constructed from the start and end dates.</span>
+
+<span class="sd">       - Period or timestep lengths are determined as the difference between successive start_datetimes;</span>
+<span class="sd">         time is the cumulative sum of period lengths. The length of the last timestep or period, and of</span>
+<span class="sd">         any transient period followed by a steady-state period, is its end_datetime - start_datetime + 1 day</span>
+<span class="sd">         (consistent with inclusive end dates).</span>
+<span class="sd">       - Steady-state period lengths are determined by their own dates (end_datetime - start_datetime + 1 day),</span>
+<span class="sd">         regardless of how their start or end dates relate to adjacent transient periods, so they are always</span>
+<span class="sd">         at least 1 day. For example, a 1-day steady-state period starting on 1/1/2020</span>
+<span class="sd">         followed by a transient period starting on 1/1/2020 is allowed.</span>
+
+<span class="sd">     - Steady-state stress periods are treated independently; their start_datetimes and end_datetimes</span>
+<span class="sd">       are left as-is unless no end_datetime column is provided, in which case end_datetimes are computed</span>
+<span class="sd">       from start_datetime and time. End dates for transient periods preceding a steady-state period are not adjusted to</span>
+<span class="sd">       align with the subsequent steady-state period.</span>
+<span class="sd">     - Sub-daily periods or timesteps: if any period or timestep length is not a whole number of days,</span>
+<span class="sd">       or any input start_datetime or end_datetime is not at midnight, the whole table is treated as sub-daily.</span>
+<span class="sd">       In that case, end_datetimes are set to one second before the next start (instead of one day before),</span>
+<span class="sd">       and the last end_datetime is its start_datetime + length - 1 second.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    perioddata : DataFrame</span>
-<span class="sd">        Perioddata table produced by modflow-setup. Must have</span>
-<span class="sd">        &#39;start_datetime&#39; and either a &#39;time&#39; column </span>
-<span class="sd">        (of elapsed times at the end of each period, in days), </span>
-<span class="sd">        or an &#39;end_datetime&#39; column of period end dates.</span>
+<span class="sd">        Perioddata table produced by modflow-setup or modflow-obs.</span>
+
+<span class="sd">        - Must have 'start_datetime' and either a 'time' column (of elapsed model times at the end of each period,</span>
+<span class="sd">          in days), or an 'end_datetime' column of period end dates. An index named 'time' is treated as</span>
+<span class="sd">          a 'time' column.</span>
+<span class="sd">        - If 'time' is present, 'end_datetime' is optional; if supplied, it is ignored for transient periods,</span>
+<span class="sd">          and transient end_datetimes are computed from start_datetime and time.</span>
+<span class="sd">        - The rows in perioddata can represent model stress periods composed of one or more timesteps, or</span>
+<span class="sd">          individual timesteps.</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    Operates on perioddata in-place.</span>
 
+<span class="sd">        - start_datetimes and end_datetimes are formatted as '%Y-%m-%d' strings if all periods or timesteps</span>
+<span class="sd">          are whole days, or as '%Y-%m-%d %H:%M:%S' strings otherwise (the format is the same for the whole table).</span>
+<span class="sd">        - Rows are sorted by time.</span>
+<span class="sd">        - An integer time column stays integer; a time column computed from dates is float.</span>
+<span class="sd">        - Running the function twice gives the same result as running it once.</span>
+
 <span class="sd">    Notes</span>
 <span class="sd">    -----</span>
 <span class="sd">    Assumes time units of days.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">if</span> <span class="s1">&#39;time&#39;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">perioddata</span><span class="o">.</span><span class="n">columns</span> <span class="ow">and</span> <span class="n">perioddata</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">name</span> <span class="o">!=</span> <span class="s1">&#39;time&#39;</span><span class="p">:</span>
-        <span class="n">timedeltas</span> <span class="o">=</span> <span class="n">perioddata</span><span class="p">[</span><span class="s1">&#39;end_datetime&#39;</span><span class="p">]</span> <span class="o">-</span> <span class="n">perioddata</span><span class="p">[</span><span class="s1">&#39;start_datetime&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">min</span><span class="p">()</span>
-        <span class="n">perioddata</span><span class="p">[</span><span class="s1">&#39;time&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">timedeltas</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">days</span> <span class="o">+</span> <span class="mi">1</span>
-    <span class="k">if</span> <span class="n">perioddata</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s1">&#39;time&#39;</span><span class="p">:</span>
-        <span class="n">perioddata</span><span class="o">.</span><span class="n">sort_index</span><span class="p">(</span><span class="n">inplace</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-    <span class="k">else</span><span class="p">:</span>
-        <span class="n">perioddata</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="n">by</span><span class="o">=</span><span class="s1">&#39;time&#39;</span><span class="p">,</span> <span class="n">inplace</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-    <span class="c1"># set new end dates based on start dates and time</span>
-    <span class="n">start_datetimes</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span><span class="n">perioddata</span><span class="p">[</span><span class="s1">&#39;start_datetime&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">)</span>
-    <span class="c1"># base initial period or timestep length on difference between start and end datetime</span>
-    <span class="n">initial_end_datetime</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span><span class="n">perioddata</span><span class="p">[</span><span class="s1">&#39;end_datetime&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
-    <span class="n">initial_perlen</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="p">(</span><span class="n">initial_end_datetime</span> <span class="o">-</span> <span class="n">start_datetimes</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span><span class="o">.</span><span class="n">days</span><span class="p">])</span>
-    <span class="n">perlen</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">initial_perlen</span><span class="p">]</span> <span class="o">+</span> <span class="n">perioddata</span><span class="p">[</span><span class="s1">&#39;time&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">diff</span><span class="p">()</span><span class="o">.</span><span class="n">tolist</span><span class="p">()[</span><span class="mi">1</span><span class="p">:])</span>
-    <span class="n">new_end_datetimes</span> <span class="o">=</span> <span class="n">start_datetimes</span> <span class="o">+</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_timedelta</span><span class="p">(</span><span class="n">perlen</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="s1">&#39;d&#39;</span><span class="p">)</span>
+<span class="sd">    """</span>
+    <span class="c1"># 1. Validate input and normalize the time column</span>
+    <span class="k">if</span> <span class="s1">'time'</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">perioddata</span><span class="o">.</span><span class="n">columns</span> <span class="ow">and</span> <span class="n">perioddata</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s1">'time'</span><span class="p">:</span>
+        <span class="n">perioddata</span><span class="p">[</span><span class="s1">'time'</span><span class="p">]</span> <span class="o">=</span> <span class="n">perioddata</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">values</span>
+    <span class="n">has_time</span> <span class="o">=</span> <span class="s1">'time'</span> <span class="ow">in</span> <span class="n">perioddata</span><span class="o">.</span><span class="n">columns</span>
+    <span class="n">has_end</span> <span class="o">=</span> <span class="s1">'end_datetime'</span> <span class="ow">in</span> <span class="n">perioddata</span><span class="o">.</span><span class="n">columns</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">has_time</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">has_end</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"perioddata must have a 'time' column "</span>
+                         <span class="s2">"or an 'end_datetime' column."</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">has_time</span><span class="p">:</span>
+        <span class="n">_check_period_lengths</span><span class="p">(</span><span class="n">perioddata</span><span class="p">[</span><span class="s1">'time'</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">)</span>
+    <span class="n">perioddata</span><span class="p">[</span><span class="s1">'start_datetime'</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span><span class="n">perioddata</span><span class="p">[</span><span class="s1">'start_datetime'</span><span class="p">])</span>
+    <span class="k">if</span> <span class="n">has_end</span><span class="p">:</span>
+        <span class="n">perioddata</span><span class="p">[</span><span class="s1">'end_datetime'</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span><span class="n">perioddata</span><span class="p">[</span><span class="s1">'end_datetime'</span><span class="p">])</span>
 
-    <span class="c1"># fix any invalid end_datetimes resulting from the assumption above</span>
-    <span class="c1"># (that perlen is between successive start dates)</span>
-    <span class="c1"># there may be gaps between the periods, </span>
-    <span class="c1"># for example in a successive steady-state simulation</span>
-    <span class="n">overlapping_datetimes</span> <span class="o">=</span> <span class="n">new_end_datetimes</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">perioddata</span><span class="p">[</span><span class="s1">&#39;start_datetime&#39;</span><span class="p">][</span><span class="mi">1</span><span class="p">:]</span>
-    <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">overlapping_datetimes</span><span class="p">):</span>
-        <span class="n">next_start_datetimes</span> <span class="o">=</span> <span class="n">perioddata</span><span class="p">[</span><span class="s1">&#39;start_datetime&#39;</span><span class="p">][</span><span class="mi">1</span><span class="p">:][</span><span class="n">overlapping_datetimes</span><span class="p">]</span>
-        <span class="n">corr_end_datetimes</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span><span class="n">next_start_datetimes</span><span class="p">)</span> <span class="o">-</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timedelta</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s1">&#39;D&#39;</span><span class="p">)</span>
-        <span class="c1"># make boolean vector of full length</span>
-        <span class="c1"># (including last end datetime, which can&#39;t be invalid)</span>
-        <span class="n">overlapping_datetimes</span> <span class="o">=</span> <span class="n">overlapping_datetimes</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span> <span class="o">+</span> <span class="p">[</span><span class="kc">False</span><span class="p">]</span>
-        <span class="c1"># cast new_end_datetimes to a Series so that we can assign values via a slice</span>
-        <span class="n">new_end_datetimes</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">new_end_datetimes</span><span class="p">)</span>
-        <span class="n">new_end_datetimes</span><span class="p">[</span><span class="n">overlapping_datetimes</span><span class="p">]</span> <span class="o">=</span> <span class="n">corr_end_datetimes</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
-        <span class="c1"># recast to DateTimeIndex for consistnecy with no invalid_end_datetimes case</span>
-        <span class="n">new_end_datetimes</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DatetimeIndex</span><span class="p">(</span><span class="n">new_end_datetimes</span><span class="p">)</span>        
-    <span class="n">perioddata</span><span class="p">[</span><span class="s1">&#39;start_datetime&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">start_datetimes</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s1">&#39;%Y-%m-</span><span class="si">%d</span><span class="s1">&#39;</span><span class="p">)</span>
-    <span class="n">perioddata</span><span class="p">[</span><span class="s1">&#39;end_datetime&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">new_end_datetimes</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s1">&#39;%Y-%m-</span><span class="si">%d</span><span class="s1">&#39;</span><span class="p">)</span>
-    <span class="c1"># check for transient period end dates that overlap</span>
-    <span class="k">if</span> <span class="s1">&#39;steady&#39;</span> <span class="ow">in</span> <span class="n">perioddata</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
-        <span class="n">overlapping_end_datetimes</span> <span class="o">=</span> <span class="o">~</span><span class="p">(</span><span class="n">perioddata</span><span class="p">[</span><span class="s1">&#39;steady&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">bool</span><span class="p">))</span> <span class="o">&amp;</span>\
-            <span class="p">((</span><span class="n">new_end_datetimes</span><span class="o">.</span><span class="n">diff</span><span class="p">()</span><span class="o">.</span><span class="n">days</span><span class="p">)[</span><span class="mi">1</span><span class="p">:]</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">overlapping_end_datetimes</span><span class="p">):</span>
-            <span class="n">bad_datetimes</span> <span class="o">=</span> <span class="n">perioddata</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">1</span><span class="p">:][</span><span class="n">overlapping_end_datetimes</span><span class="p">]</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Overlapping stress periods or timesteps; &quot;</span>
-                            <span class="sa">f</span><span class="s2">&quot;check perioddata input.</span><span class="se">\n</span><span class="si">{</span><span class="n">bad_datetimes</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span></div>
+    <span class="c1"># 2. Sub-daily if any input date isn't at midnight</span>
+    <span class="c1"># (lengths that aren't whole days are checked in step 5)</span>
+    <span class="n">sub_daily</span> <span class="o">=</span> <span class="n">_has_time_of_day</span><span class="p">(</span><span class="n">perioddata</span><span class="p">[</span><span class="s1">'start_datetime'</span><span class="p">])</span>
+    <span class="k">if</span> <span class="n">has_end</span><span class="p">:</span>
+        <span class="n">sub_daily</span> <span class="o">=</span> <span class="n">sub_daily</span> <span class="ow">or</span> <span class="n">_has_time_of_day</span><span class="p">(</span><span class="n">perioddata</span><span class="p">[</span><span class="s1">'end_datetime'</span><span class="p">])</span>
 
+    <span class="c1"># 3. Without a time column, construct one from the input dates</span>
+    <span class="c1"># (start_datetimes are treated as correct)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">has_time</span><span class="p">:</span>
+        <span class="n">eps</span> <span class="o">=</span> <span class="n">_end_offset</span><span class="p">(</span><span class="n">sub_daily</span><span class="p">)</span>
+        <span class="n">perioddata</span><span class="p">[</span><span class="s1">'time'</span><span class="p">]</span> <span class="o">=</span> <span class="n">_time_from_dates</span><span class="p">(</span>
+            <span class="n">perioddata</span><span class="p">[</span><span class="s1">'start_datetime'</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">,</span>
+            <span class="n">perioddata</span><span class="p">[</span><span class="s1">'end_datetime'</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">,</span>
+            <span class="n">_get_steady</span><span class="p">(</span><span class="n">perioddata</span><span class="p">),</span> <span class="n">eps</span><span class="p">)</span>
+
+    <span class="c1"># 4. Sort by time</span>
+    <span class="c1"># (an index also named 'time' would make sort_values ambiguous)</span>
+    <span class="n">index_name</span> <span class="o">=</span> <span class="n">perioddata</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">name</span>
+    <span class="k">if</span> <span class="n">index_name</span> <span class="o">==</span> <span class="s1">'time'</span><span class="p">:</span>
+        <span class="n">perioddata</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">perioddata</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="n">by</span><span class="o">=</span><span class="s1">'time'</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="s1">'stable'</span><span class="p">,</span> <span class="n">inplace</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">perioddata</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">index_name</span>
+
+    <span class="c1"># 5. Period lengths from time (the first period's length is its time)</span>
+    <span class="n">time</span> <span class="o">=</span> <span class="n">perioddata</span><span class="p">[</span><span class="s1">'time'</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">lengths</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">time</span><span class="p">,</span> <span class="n">prepend</span><span class="o">=</span><span class="mf">0.</span><span class="p">)</span>
+    <span class="n">sub_daily</span> <span class="o">=</span> <span class="n">sub_daily</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">lengths</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">lengths</span><span class="p">))</span>
+    <span class="n">eps</span> <span class="o">=</span> <span class="n">_end_offset</span><span class="p">(</span><span class="n">sub_daily</span><span class="p">)</span>
+    <span class="n">length_deltas</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_timedelta</span><span class="p">(</span><span class="n">lengths</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="s1">'D'</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">sub_daily</span><span class="p">:</span>
+        <span class="c1"># avoid floating point noise in timestamps</span>
+        <span class="n">length_deltas</span> <span class="o">=</span> <span class="n">length_deltas</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="s1">'s'</span><span class="p">)</span>
+    <span class="n">steady</span> <span class="o">=</span> <span class="n">_get_steady</span><span class="p">(</span><span class="n">perioddata</span><span class="p">)</span>
+    <span class="n">input_starts</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DatetimeIndex</span><span class="p">(</span><span class="n">perioddata</span><span class="p">[</span><span class="s1">'start_datetime'</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">)</span>
+    <span class="n">input_ends</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DatetimeIndex</span><span class="p">(</span><span class="n">perioddata</span><span class="p">[</span><span class="s1">'end_datetime'</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">)</span> \
+        <span class="k">if</span> <span class="n">has_end</span> <span class="k">else</span> <span class="kc">None</span>
+
+    <span class="c1"># 6. Start datetimes: keep the first input start, steady-state starts,</span>
+    <span class="c1"># and transient starts following a steady-state period;</span>
+    <span class="c1"># otherwise previous transient start + previous transient length</span>
+    <span class="n">new_starts</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">perioddata</span><span class="p">)):</span>
+        <span class="k">if</span> <span class="n">i</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">steady</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="ow">or</span> <span class="n">steady</span><span class="p">[</span><span class="n">i</span><span class="o">-</span><span class="mi">1</span><span class="p">]:</span>
+            <span class="n">new_starts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">input_starts</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">new_starts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">new_starts</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">length_deltas</span><span class="p">[</span><span class="n">i</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+    <span class="n">new_starts</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DatetimeIndex</span><span class="p">(</span><span class="n">new_starts</span><span class="p">)</span>
+
+    <span class="c1"># 7. End datetimes (inclusive): start + length - 1 day (or 1 second if sub-daily);</span>
+    <span class="c1"># steady-state end dates are kept if supplied</span>
+    <span class="n">new_ends</span> <span class="o">=</span> <span class="n">new_starts</span> <span class="o">+</span> <span class="n">length_deltas</span> <span class="o">-</span> <span class="n">eps</span>
+    <span class="k">if</span> <span class="n">has_end</span><span class="p">:</span>
+        <span class="n">keep_end</span> <span class="o">=</span> <span class="n">steady</span> <span class="o">&amp;</span> <span class="o">~</span><span class="n">pd</span><span class="o">.</span><span class="n">isnull</span><span class="p">(</span><span class="n">input_ends</span><span class="p">)</span>
+        <span class="n">new_ends</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DatetimeIndex</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">keep_end</span><span class="p">,</span> <span class="n">input_ends</span><span class="p">,</span> <span class="n">new_ends</span><span class="p">))</span>
+
+    <span class="c1"># 8. Transient start datetimes must be later than the previous transient start</span>
+    <span class="n">transient</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="o">~</span><span class="n">steady</span><span class="p">)</span>
+    <span class="n">overlapping</span> <span class="o">=</span> <span class="n">transient</span><span class="p">[</span><span class="mi">1</span><span class="p">:][</span><span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">new_starts</span><span class="p">[</span><span class="n">transient</span><span class="p">]</span><span class="o">.</span><span class="n">asi8</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">]</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">overlapping</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">bad</span> <span class="o">=</span> <span class="n">perioddata</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">overlapping</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">overlapping</span><span class="p">]))]</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Overlapping stress periods or timesteps "</span>
+                         <span class="s2">"(transient start_datetimes must be later than the "</span>
+                         <span class="sa">f</span><span class="s2">"previous transient start_datetime); check perioddata input.</span><span class="se">\n</span><span class="si">{</span><span class="n">bad</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+    <span class="c1"># 9. Write the results as strings</span>
+    <span class="n">fmt</span> <span class="o">=</span> <span class="s1">'%Y-%m-</span><span class="si">%d</span><span class="s1"> %H:%M:%S'</span> <span class="k">if</span> <span class="n">sub_daily</span> <span class="k">else</span> <span class="s1">'%Y-%m-</span><span class="si">%d</span><span class="s1">'</span>
+    <span class="n">perioddata</span><span class="p">[</span><span class="s1">'start_datetime'</span><span class="p">]</span> <span class="o">=</span> <span class="n">new_starts</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="n">fmt</span><span class="p">)</span><span class="o">.</span><span class="n">values</span>
+    <span class="n">perioddata</span><span class="p">[</span><span class="s1">'end_datetime'</span><span class="p">]</span> <span class="o">=</span> <span class="n">new_ends</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="n">fmt</span><span class="p">)</span><span class="o">.</span><span class="n">values</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_get_steady</span><span class="p">(</span><span class="n">perioddata</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Boolean array of steady-state periods (all False if no 'steady' column)."""</span>
+    <span class="k">if</span> <span class="s1">'steady'</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">perioddata</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">perioddata</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">perioddata</span><span class="p">[</span><span class="s1">'steady'</span><span class="p">]</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">bool</span><span class="p">)</span><span class="o">.</span><span class="n">values</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_check_period_lengths</span><span class="p">(</span><span class="n">time</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Raise an error if any period (or timestep) implied by the time column</span>
+<span class="sd">    has zero or negative length, i.e. if the first time is &lt;= 0</span>
+<span class="sd">    or any time is repeated."""</span>
+    <span class="n">time</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">time</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">))</span>
+    <span class="n">lengths</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">time</span><span class="p">,</span> <span class="n">prepend</span><span class="o">=</span><span class="mf">0.</span><span class="p">)</span>
+    <span class="n">bad</span> <span class="o">=</span> <span class="n">lengths</span> <span class="o">&lt;=</span> <span class="mi">0</span>
+    <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">bad</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Zero-length (or negative-length) periods in time column; "</span>
+                         <span class="s2">"times must be &gt; 0 and unique.</span><span class="se">\n</span><span class="s2">"</span>
+                         <span class="sa">f</span><span class="s2">"Offending times: </span><span class="si">{</span><span class="n">time</span><span class="p">[</span><span class="n">bad</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_has_time_of_day</span><span class="p">(</span><span class="n">datetimes</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""True if any (non-null) datetime isn't at midnight."""</span>
+    <span class="n">datetimes</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DatetimeIndex</span><span class="p">(</span><span class="n">datetimes</span><span class="p">)</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span>
+    <span class="k">return</span> <span class="nb">bool</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">datetimes</span> <span class="o">!=</span> <span class="n">datetimes</span><span class="o">.</span><span class="n">normalize</span><span class="p">()))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_end_offset</span><span class="p">(</span><span class="n">sub_daily</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Offset between an inclusive end datetime and the next start."""</span>
+    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timedelta</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="s1">'s'</span><span class="p">)</span> <span class="k">if</span> <span class="n">sub_daily</span> <span class="k">else</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timedelta</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="s1">'D'</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_time_from_dates</span><span class="p">(</span><span class="n">starts</span><span class="p">,</span> <span class="n">ends</span><span class="p">,</span> <span class="n">steady</span><span class="p">,</span> <span class="n">eps</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Construct model times (in days) from start and end datetimes.</span>
+
+<span class="sd">    Transient period lengths are the difference between successive start_datetimes.</span>
+<span class="sd">    The last period, steady-state periods, and transient periods followed by a</span>
+<span class="sd">    steady-state period are given lengths based on their own dates</span>
+<span class="sd">    (end - start + eps, consistent with inclusive end dates).</span>
+<span class="sd">    """</span>
+    <span class="n">starts</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DatetimeIndex</span><span class="p">(</span><span class="n">starts</span><span class="p">)</span>
+    <span class="n">ends</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DatetimeIndex</span><span class="p">(</span><span class="n">ends</span><span class="p">)</span>
+    <span class="n">one_day</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timedelta</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="s1">'D'</span><span class="p">)</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">starts</span><span class="p">)</span>
+    <span class="n">lengths</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+        <span class="n">own_dates</span> <span class="o">=</span> <span class="n">steady</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="ow">or</span> <span class="n">i</span> <span class="o">==</span> <span class="n">n</span> <span class="o">-</span> <span class="mi">1</span> <span class="ow">or</span> <span class="n">steady</span><span class="p">[</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">own_dates</span><span class="p">:</span>
+            <span class="n">length</span> <span class="o">=</span> <span class="p">(</span><span class="n">ends</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">-</span> <span class="n">starts</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">+</span> <span class="n">eps</span><span class="p">)</span> <span class="o">/</span> <span class="n">one_day</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">length</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"end_datetime is before start_datetime "</span>
+                                 <span class="sa">f</span><span class="s2">"in row </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">starts</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">ends</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">length</span> <span class="o">=</span> <span class="p">(</span><span class="n">starts</span><span class="p">[</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">starts</span><span class="p">[</span><span class="n">i</span><span class="p">])</span> <span class="o">/</span> <span class="n">one_day</span>
+        <span class="n">lengths</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">length</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">cumsum</span><span class="p">(</span><span class="n">lengths</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="get_input_arguments">
 <a class="viewcode-back" href="../../api/mfobs.utils.html#mfobs.utils.get_input_arguments">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">get_input_arguments</span><span class="p">(</span><span class="n">kwargs</span><span class="p">,</span> <span class="n">function</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">warn</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">exclude</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return subset of keyword arguments in kwargs dict</span>
+<span class="w">    </span><span class="sd">"""Return subset of keyword arguments in kwargs dict</span>
 <span class="sd">    that are valid parameters to a function or method.</span>
 
 <span class="sd">    Parameters</span>
@@ -213,24 +368,24 @@
 <span class="sd">    kwargs : dict (parameter names, values)</span>
 <span class="sd">    function : function of class method</span>
 <span class="sd">    warn : bool;</span>
-<span class="sd">        If true, print supplied argument that are not in the function&#39;s signature</span>
+<span class="sd">        If true, print supplied argument that are not in the function's signature</span>
 <span class="sd">    exclude : sequence</span>
 
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    input_kwargs : dict</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">np</span><span class="o">.</span><span class="n">set_printoptions</span><span class="p">(</span><span class="n">threshold</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">edgeitems</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
 
     <span class="c1"># translate the names of some variables</span>
     <span class="c1"># to valid flopy arguments</span>
     <span class="c1"># (not sure if this is the best place for this)</span>
-    <span class="n">translations</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;continue&#39;</span><span class="p">:</span> <span class="s1">&#39;continue_&#39;</span>
+    <span class="n">translations</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'continue'</span><span class="p">:</span> <span class="s1">'continue_'</span>
                     <span class="p">}</span>
 
     <span class="k">if</span> <span class="n">verbose</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;</span><span class="se">\n</span><span class="s1">arguments to </span><span class="si">{}</span><span class="s1">:&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">function</span><span class="o">.</span><span class="vm">__qualname__</span><span class="p">))</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'</span><span class="se">\n</span><span class="s1">arguments to </span><span class="si">{}</span><span class="s1">:'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">function</span><span class="o">.</span><span class="vm">__qualname__</span><span class="p">))</span>
     <span class="n">params</span> <span class="o">=</span> <span class="n">inspect</span><span class="o">.</span><span class="n">signature</span><span class="p">(</span><span class="n">function</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">exclude</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">exclude</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
@@ -250,12 +405,12 @@
         <span class="k">else</span><span class="p">:</span>
             <span class="n">not_arguments</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="n">v</span>
     <span class="k">if</span> <span class="n">verbose</span> <span class="ow">and</span> <span class="n">warn</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;</span><span class="se">\n</span><span class="s1">other arguments:&#39;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'</span><span class="se">\n</span><span class="s1">other arguments:'</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">not_arguments</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-            <span class="c1">#print(&#39;{}: {}&#39;.format(k, v))</span>
+            <span class="c1">#print('{}: {}'.format(k, v))</span>
             <span class="n">print_item</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">v</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">verbose</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'</span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">input_kwargs</span></div>
 
 
@@ -263,23 +418,23 @@
 <div class="viewcode-block" id="print_item">
 <a class="viewcode-back" href="../../api/mfobs.utils.html#mfobs.utils.print_item">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">print_item</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">v</span><span class="p">):</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;</span><span class="si">{}</span><span class="s1">: &#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">k</span><span class="p">),</span> <span class="n">end</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'</span><span class="si">{}</span><span class="s1">: '</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">k</span><span class="p">),</span> <span class="n">end</span><span class="o">=</span><span class="s1">''</span><span class="p">)</span>
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;{{</span><span class="si">{}</span><span class="s1">: </span><span class="si">{}</span><span class="se">\n</span><span class="s1"> ...</span><span class="se">\n</span><span class="s1">}}&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="o">*</span><span class="nb">next</span><span class="p">(</span><span class="nb">iter</span><span class="p">(</span><span class="n">v</span><span class="o">.</span><span class="n">items</span><span class="p">()))))</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s1">'{{</span><span class="si">{}</span><span class="s1">: </span><span class="si">{}</span><span class="se">\n</span><span class="s1"> ...</span><span class="se">\n</span><span class="s1">}}'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="o">*</span><span class="nb">next</span><span class="p">(</span><span class="nb">iter</span><span class="p">(</span><span class="n">v</span><span class="o">.</span><span class="n">items</span><span class="p">()))))</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="nb">print</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
     <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">3</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;[</span><span class="si">{}</span><span class="s1"> ... </span><span class="si">{}</span><span class="s1">]&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">v</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">v</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]))</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s1">'[</span><span class="si">{}</span><span class="s1"> ... </span><span class="si">{}</span><span class="s1">]'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">v</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">v</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]))</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">pprint</span><span class="o">.</span><span class="n">pprint</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">compact</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
     <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">):</span>
         <span class="nb">print</span><span class="p">(</span><span class="n">v</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
     <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">):</span>
-        <span class="n">txt</span> <span class="o">=</span> <span class="s1">&#39;array: </span><span class="si">{}</span><span class="s1">, </span><span class="si">{}</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">v</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">v</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span>
+        <span class="n">txt</span> <span class="o">=</span> <span class="s1">'array: </span><span class="si">{}</span><span class="s1">, </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">v</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">v</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span>
         <span class="k">try</span><span class="p">:</span>
-            <span class="n">txt</span> <span class="o">+=</span> <span class="s1">&#39;, min: </span><span class="si">{:g}</span><span class="s1">, mean: </span><span class="si">{:g}</span><span class="s1">, max: </span><span class="si">{:g}</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">v</span><span class="o">.</span><span class="n">min</span><span class="p">(),</span> <span class="n">v</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="n">v</span><span class="o">.</span><span class="n">max</span><span class="p">())</span>
+            <span class="n">txt</span> <span class="o">+=</span> <span class="s1">', min: </span><span class="si">{:g}</span><span class="s1">, mean: </span><span class="si">{:g}</span><span class="s1">, max: </span><span class="si">{:g}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">v</span><span class="o">.</span><span class="n">min</span><span class="p">(),</span> <span class="n">v</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="n">v</span><span class="o">.</span><span class="n">max</span><span class="p">())</span>
         <span class="k">except</span><span class="p">:</span>
             <span class="k">pass</span>
         <span class="nb">print</span><span class="p">(</span><span class="n">txt</span><span class="p">)</span>
@@ -297,7 +452,7 @@
 
   <div role="contentinfo">
     <p>
-      <span class="lastupdated">Last updated on Jun 16, 2026.
+      <span class="lastupdated">Last updated on Dec 10, 2026.
       </span></p>
   </div>
 

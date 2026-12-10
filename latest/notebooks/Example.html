@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Demo of modflow-obs &mdash; modflow-obs 0.post109.dev0+g0acc151 documentation</title>
+  <title>Demo of modflow-obs &mdash; modflow-obs 0.post119.dev0+g20eaa00 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
@@ -16,14 +16,14 @@
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=9e968a66"></script>
-      <script src="../_static/doctools.js?v=9bcbadda"></script>
-      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/documentation_options.js?v=2472e380"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
       <script src="../_static/copybutton.js?v=f281be69"></script>
       <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
       <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
-      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -175,10 +175,10 @@
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">data_path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s1">&#39;../mfobs/tests/data/shellmound/&#39;</span><span class="p">)</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">data_path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s1">'../mfobs/tests/data/shellmound/'</span><span class="p">)</span>
 
-<span class="n">output_folder</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s1">&#39;output&#39;</span><span class="p">)</span>
-<span class="n">output_folder</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>  <span class="c1"># make the output folder if it doesn&#39;t exist</span>
+<span class="n">output_folder</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s1">'output'</span><span class="p">)</span>
+<span class="n">output_folder</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>  <span class="c1"># make the output folder if it doesn't exist</span>
 </pre></div>
 </div>
 </div>
@@ -209,7 +209,7 @@
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">perioddata</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">data_path</span> <span class="o">/</span> <span class="s1">&#39;tables/stress_period_data.csv&#39;</span><span class="p">)</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">perioddata</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">data_path</span> <span class="o">/</span> <span class="s1">'tables/stress_period_data.csv'</span><span class="p">)</span>
 <span class="n">perioddata</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
 </pre></div>
 </div>
@@ -315,10 +315,19 @@
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mfobs.modflow</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_perioddata</span>
 
-<span class="n">perioddata</span> <span class="o">=</span> <span class="n">get_perioddata</span><span class="p">(</span><span class="n">data_path</span> <span class="o">/</span> <span class="s1">&#39;mfsim.tdis&#39;</span><span class="p">,</span> <span class="n">data_path</span> <span class="o">/</span> <span class="s1">&#39;shellmound.sto&#39;</span><span class="p">)</span>
+<span class="n">perioddata</span> <span class="o">=</span> <span class="n">get_perioddata</span><span class="p">(</span><span class="n">data_path</span> <span class="o">/</span> <span class="s1">'mfsim.tdis'</span><span class="p">,</span> <span class="n">data_path</span> <span class="o">/</span> <span class="s1">'shellmound.sto'</span><span class="p">)</span>
 <span class="n">perioddata</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
 </pre></div>
 </div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+/home/runner/work/modflow-obs/modflow-obs/mfobs/modflow.py:1170: Pandas4Warning: &#39;d&#39; is deprecated and will be removed in a future version. Please use &#39;D&#39; instead of &#39;d&#39;.
+  end_datetimes = start_datetimes + pd.to_timedelta(perlen - 1, unit=&#39;d&#39;)
+</pre></div></div>
 </div>
 <div class="nboutput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
@@ -418,8 +427,8 @@
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">steady_state_period_start</span> <span class="o">=</span> <span class="s1">&#39;2008-04-01&#39;</span>
-<span class="n">steady_state_period_end</span> <span class="o">=</span> <span class="s1">&#39;2008-9-30&#39;</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">steady_state_period_start</span> <span class="o">=</span> <span class="s1">'2008-04-01'</span>
+<span class="n">steady_state_period_end</span> <span class="o">=</span> <span class="s1">'2008-9-30'</span>
 </pre></div>
 </div>
 </div>
@@ -431,10 +440,10 @@
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">top_array</span> <span class="o">=</span> <span class="n">data_path</span> <span class="o">/</span> <span class="s1">&#39;external/top.dat&#39;</span>
-<span class="n">botm_arrays</span> <span class="o">=</span> <span class="p">[</span><span class="n">data_path</span> <span class="o">/</span> <span class="s1">&#39;external/botm</span><span class="si">{}</span><span class="s1">.dat&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">top_array</span> <span class="o">=</span> <span class="n">data_path</span> <span class="o">/</span> <span class="s1">'external/top.dat'</span>
+<span class="n">botm_arrays</span> <span class="o">=</span> <span class="p">[</span><span class="n">data_path</span> <span class="o">/</span> <span class="s1">'external/botm</span><span class="si">{}</span><span class="s1">.dat'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
                <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">13</span><span class="p">)]</span>
-<span class="n">hk_arrays</span> <span class="o">=</span> <span class="p">[</span><span class="n">data_path</span> <span class="o">/</span> <span class="s1">&#39;external/k</span><span class="si">{}</span><span class="s1">.dat&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+<span class="n">hk_arrays</span> <span class="o">=</span> <span class="p">[</span><span class="n">data_path</span> <span class="o">/</span> <span class="s1">'external/k</span><span class="si">{}</span><span class="s1">.dat'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
              <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">13</span><span class="p">)]</span>
 </pre></div>
 </div>
@@ -455,7 +464,7 @@
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[8]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">head_obs_info</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">data_path</span> <span class="o">/</span> <span class="s1">&#39;tables/preprocessed_head_obs_info.csv&#39;</span><span class="p">)</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">head_obs_info</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">data_path</span> <span class="o">/</span> <span class="s1">'tables/preprocessed_head_obs_info.csv'</span><span class="p">)</span>
 <span class="n">head_obs_info</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
 </pre></div>
 </div>
@@ -637,7 +646,7 @@
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">head_obs</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">data_path</span> <span class="o">/</span> <span class="s1">&#39;tables/preprocessed_head_obs.csv&#39;</span><span class="p">)</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">head_obs</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">data_path</span> <span class="o">/</span> <span class="s1">'tables/preprocessed_head_obs.csv'</span><span class="p">)</span>
 <span class="n">head_obs</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
 </pre></div>
 </div>
@@ -741,7 +750,7 @@
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[10]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">flux_obs</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">data_path</span> <span class="o">/</span> <span class="s1">&#39;tables/processed_flow_obs.csv&#39;</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="p">{</span><span class="s1">&#39;site_no&#39;</span><span class="p">:</span> <span class="nb">object</span><span class="p">})</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">flux_obs</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">data_path</span> <span class="o">/</span> <span class="s1">'tables/processed_flow_obs.csv'</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="p">{</span><span class="s1">'site_no'</span><span class="p">:</span> <span class="nb">object</span><span class="p">})</span>
 <span class="n">flux_obs</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
 </pre></div>
 </div>
@@ -851,7 +860,7 @@
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[11]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">headobs_input_file</span> <span class="o">=</span> <span class="n">data_path</span> <span class="o">/</span> <span class="s1">&#39;shellmound.obs&#39;</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">headobs_input_file</span> <span class="o">=</span> <span class="n">data_path</span> <span class="o">/</span> <span class="s1">'shellmound.obs'</span>
 
 <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">headobs_input_file</span><span class="p">)</span> <span class="k">as</span> <span class="n">src</span><span class="p">:</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">src</span><span class="o">.</span><span class="n">read</span><span class="p">()[:</span><span class="mi">500</span><span class="p">])</span>
@@ -895,9 +904,9 @@ BEGIN continuous  FILEOUT  shellmound.head.obs
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[12]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">headobs_output_file</span> <span class="o">=</span> <span class="n">data_path</span> <span class="o">/</span> <span class="s1">&#39;shellmound.head.obs&#39;</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">headobs_output_file</span> <span class="o">=</span> <span class="n">data_path</span> <span class="o">/</span> <span class="s1">'shellmound.head.obs'</span>
 <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">headobs_output_file</span><span class="p">)</span> <span class="k">as</span> <span class="n">src</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="n">l</span><span class="p">[:</span><span class="mi">100</span><span class="p">]</span> <span class="k">for</span> <span class="n">l</span> <span class="ow">in</span> <span class="n">src</span><span class="o">.</span><span class="n">readlines</span><span class="p">()[:</span><span class="mi">2</span><span class="p">]]))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'</span><span class="se">\n</span><span class="s1">'</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="n">l</span><span class="p">[:</span><span class="mi">100</span><span class="p">]</span> <span class="k">for</span> <span class="n">l</span> <span class="ow">in</span> <span class="n">src</span><span class="o">.</span><span class="n">readlines</span><span class="p">()[:</span><span class="mi">2</span><span class="p">]]))</span>
 </pre></div>
 </div>
 </div>
@@ -917,10 +926,10 @@ time,USGS:333145090261901,USGS:333145090261901,USGS:333145090261901,USGS:3331450
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[13]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fluxobs_output_file</span> <span class="o">=</span> <span class="n">data_path</span> <span class="o">/</span> <span class="s1">&#39;shellmound.sfr.obs.output.csv&#39;</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fluxobs_output_file</span> <span class="o">=</span> <span class="n">data_path</span> <span class="o">/</span> <span class="s1">'shellmound.sfr.obs.output.csv'</span>
 
 <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">fluxobs_output_file</span><span class="p">)</span> <span class="k">as</span> <span class="n">src</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&#39;</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="n">l</span> <span class="k">for</span> <span class="n">l</span> <span class="ow">in</span> <span class="n">src</span><span class="o">.</span><span class="n">readlines</span><span class="p">()[:</span><span class="mi">4</span><span class="p">]]))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">''</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="n">l</span> <span class="k">for</span> <span class="n">l</span> <span class="ow">in</span> <span class="n">src</span><span class="o">.</span><span class="n">readlines</span><span class="p">()[:</span><span class="mi">4</span><span class="p">]]))</span>
 </pre></div>
 </div>
 </div>
@@ -957,21 +966,21 @@ time,07288280,07288580,07288500,07281600
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[14]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mfobs.heads</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_head_obs</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mfobs.wells</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_well_obs</span>
 
-<span class="n">base_obs</span> <span class="o">=</span> <span class="n">get_head_obs</span><span class="p">(</span><span class="n">perioddata</span><span class="p">,</span>
+<span class="n">base_obs</span> <span class="o">=</span> <span class="n">get_well_obs</span><span class="p">(</span><span class="n">perioddata</span><span class="p">,</span>
                         <span class="n">modelgrid_transform</span><span class="o">=</span><span class="n">modelgrid_transform</span><span class="p">,</span>
-                        <span class="n">model_output_file</span><span class="o">=</span><span class="n">headobs_output_file</span><span class="p">,</span>
+                        <span class="n">model_output</span><span class="o">=</span><span class="n">headobs_output_file</span><span class="p">,</span>
                         <span class="n">observed_values_file</span><span class="o">=</span><span class="n">head_obs</span><span class="p">,</span>
                         <span class="n">gwf_obs_input_file</span><span class="o">=</span><span class="n">headobs_input_file</span><span class="p">,</span>
                         <span class="n">observed_values_metadata_file</span><span class="o">=</span><span class="n">head_obs_info</span><span class="p">,</span>
-                        <span class="n">observed_values_site_id_col</span><span class="o">=</span><span class="s1">&#39;obsprefix&#39;</span><span class="p">,</span>  <span class="c1"># default</span>
-                        <span class="n">observed_values_datetime_col</span><span class="o">=</span><span class="s1">&#39;datetime&#39;</span><span class="p">,</span>  <span class="c1"># default</span>
-                        <span class="n">observed_values_x_col</span><span class="o">=</span><span class="s1">&#39;x&#39;</span><span class="p">,</span>  <span class="c1"># default</span>
-                        <span class="n">observed_values_y_col</span><span class="o">=</span><span class="s1">&#39;y&#39;</span><span class="p">,</span>  <span class="c1"># default</span>
-                        <span class="n">observed_values_screen_top_col</span><span class="o">=</span><span class="s1">&#39;screen_top&#39;</span><span class="p">,</span>  <span class="c1"># default</span>
-                        <span class="n">observed_values_screen_botm_col</span><span class="o">=</span><span class="s1">&#39;screen_botm&#39;</span><span class="p">,</span>  <span class="c1"># default</span>
-                        <span class="n">observed_values_obsval_col</span><span class="o">=</span><span class="s1">&#39;head&#39;</span><span class="p">,</span>
+                        <span class="n">observed_values_site_id_col</span><span class="o">=</span><span class="s1">'obsprefix'</span><span class="p">,</span>  <span class="c1"># default</span>
+                        <span class="n">observed_values_datetime_col</span><span class="o">=</span><span class="s1">'datetime'</span><span class="p">,</span>  <span class="c1"># default</span>
+                        <span class="n">observed_values_x_col</span><span class="o">=</span><span class="s1">'x'</span><span class="p">,</span>  <span class="c1"># default</span>
+                        <span class="n">observed_values_y_col</span><span class="o">=</span><span class="s1">'y'</span><span class="p">,</span>  <span class="c1"># default</span>
+                        <span class="n">observed_values_screen_top_col</span><span class="o">=</span><span class="s1">'screen_top'</span><span class="p">,</span>  <span class="c1"># default</span>
+                        <span class="n">observed_values_screen_botm_col</span><span class="o">=</span><span class="s1">'screen_botm'</span><span class="p">,</span>  <span class="c1"># default</span>
+                        <span class="n">observed_values_obsval_col</span><span class="o">=</span><span class="s1">'head'</span><span class="p">,</span>
                         <span class="n">hk_arrays</span><span class="o">=</span><span class="n">hk_arrays</span><span class="p">,</span>
                         <span class="n">top_array</span><span class="o">=</span><span class="n">top_array</span><span class="p">,</span>
                         <span class="n">botm_arrays</span><span class="o">=</span><span class="n">botm_arrays</span><span class="p">,</span>
@@ -979,11 +988,56 @@ time,07288280,07288580,07288500,07281600
                         <span class="n">steady_state_period_start</span><span class="o">=</span><span class="n">steady_state_period_start</span><span class="p">,</span>
                         <span class="n">steady_state_period_end</span><span class="o">=</span><span class="n">steady_state_period_end</span><span class="p">,</span>
                         <span class="n">write_ins</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-                        <span class="n">outfile</span><span class="o">=</span><span class="n">output_folder</span> <span class="o">/</span> <span class="s1">&#39;processed_head_obs.dat&#39;</span>
+                        <span class="n">outfile</span><span class="o">=</span><span class="n">output_folder</span> <span class="o">/</span> <span class="s1">'processed_head_obs.dat'</span>
                         <span class="p">)</span>
 <span class="n">base_obs</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
 </pre></div>
 </div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+/home/runner/work/modflow-obs/modflow-obs/mfobs/utils.py:148: Pandas4Warning: The inplace keyword in DataFrame.sort_values is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  perioddata.sort_values(by=&#39;time&#39;, kind=&#39;stable&#39;, inplace=True)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/utils.py:148: Pandas4Warning: The inplace keyword in DataFrame.sort_values is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  perioddata.sort_values(by=&#39;time&#39;, kind=&#39;stable&#39;, inplace=True)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/modflow.py:337: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  model_output[&#39;per&#39;] = perioddata[&#39;per&#39;]
+/home/runner/work/modflow-obs/modflow-obs/mfobs/modflow.py:338: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  model_output[&#39;perioddata_time&#39;] = perioddata[&#39;time&#39;]
+/home/runner/work/modflow-obs/modflow-obs/mfobs/modflow.py:341: Pandas4Warning: The inplace keyword in DataFrame.dropna is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  model_output.dropna(subset=[&#39;per&#39;], axis=0, inplace=True)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/modflow.py:88: Pandas4Warning: The inplace keyword in DataFrame.dropna is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.dropna(axis=0, inplace=True)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/modflow.py:456: Pandas4Warning: The inplace keyword in DataFrame.reset_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  stacked.reset_index(drop=True, inplace=True)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/modflow.py:458: Pandas4Warning: The inplace keyword in DataFrame.sort_values is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  stacked.sort_values(by=sort_cols, inplace=True)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/wells.py:412: Pandas4Warning: The inplace keyword in DataFrame.rename is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  observed.rename(columns=renames, inplace=True)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/wells.py:422: Pandas4Warning: The inplace keyword in DataFrame.rename is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  metadata.rename(columns=renames, inplace=True)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/wells.py:430: Pandas4Warning: The &#39;lsuffix&#39; and &#39;rsuffix&#39; keywords in DataFrame.join are deprecated and will be removed in a future version. Use the &#39;suffixes&#39; keyword instead.
+  observed = observed.join(metadata[join_cols], rsuffix=&#39;_m&#39;)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/wells.py:645: Pandas4Warning: The inplace keyword in DataFrame.sort_values is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  observed_in_period.sort_values(by=[&#39;obsprefix&#39;, &#39;datetime&#39;], inplace=True)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/wells.py:658: Pandas4Warning: The inplace keyword in DataFrame.reset_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  observed_in_period_rs.reset_index(inplace=True)  # put obsprefix back
+/home/runner/work/modflow-obs/modflow-obs/mfobs/wells.py:745: RuntimeWarning: invalid value encountered in divide
+  in_model_frac = (in_model_len / screen_len)
+</pre></div></div>
 </div>
 <div class="nboutput docutils container">
 <div class="prompt empty docutils container">
@@ -1001,38 +1055,142 @@ Dropping 191 sites with no information
 </div>
 <div class="output_area stderr docutils container">
 <div class="highlight"><pre>
-/home/runner/work/modflow-obs/modflow-obs/mfobs/modflow.py:314: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
-  model_output[&#39;per&#39;] = perioddata[&#39;per&#39;]
-/home/runner/work/modflow-obs/modflow-obs/mfobs/modflow.py:315: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
-  model_output[&#39;perioddata_time&#39;] = perioddata[&#39;time&#39;]
-/home/runner/work/modflow-obs/modflow-obs/mfobs/heads.py:653: RuntimeWarning: invalid value encountered in divide
+/home/runner/work/modflow-obs/modflow-obs/mfobs/wells.py:645: Pandas4Warning: The inplace keyword in DataFrame.sort_values is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  observed_in_period.sort_values(by=[&#39;obsprefix&#39;, &#39;datetime&#39;], inplace=True)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/wells.py:658: Pandas4Warning: The inplace keyword in DataFrame.reset_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  observed_in_period_rs.reset_index(inplace=True)  # put obsprefix back
+/home/runner/work/modflow-obs/modflow-obs/mfobs/wells.py:745: RuntimeWarning: invalid value encountered in divide
   in_model_frac = (in_model_len / screen_len)
-/home/runner/work/modflow-obs/modflow-obs/mfobs/heads.py:685: RuntimeWarning: invalid value encountered in divide
-  Tr_frac = T / T.sum(axis=0)
-/home/runner/work/modflow-obs/modflow-obs/mfobs/heads.py:653: RuntimeWarning: invalid value encountered in divide
+/home/runner/work/modflow-obs/modflow-obs/mfobs/wells.py:645: Pandas4Warning: The inplace keyword in DataFrame.sort_values is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  observed_in_period.sort_values(by=[&#39;obsprefix&#39;, &#39;datetime&#39;], inplace=True)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/wells.py:658: Pandas4Warning: The inplace keyword in DataFrame.reset_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  observed_in_period_rs.reset_index(inplace=True)  # put obsprefix back
+/home/runner/work/modflow-obs/modflow-obs/mfobs/wells.py:745: RuntimeWarning: invalid value encountered in divide
   in_model_frac = (in_model_len / screen_len)
-/home/runner/work/modflow-obs/modflow-obs/mfobs/heads.py:685: RuntimeWarning: invalid value encountered in divide
-  Tr_frac = T / T.sum(axis=0)
-/home/runner/work/modflow-obs/modflow-obs/mfobs/heads.py:653: RuntimeWarning: invalid value encountered in divide
+/home/runner/work/modflow-obs/modflow-obs/mfobs/wells.py:645: Pandas4Warning: The inplace keyword in DataFrame.sort_values is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  observed_in_period.sort_values(by=[&#39;obsprefix&#39;, &#39;datetime&#39;], inplace=True)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/wells.py:658: Pandas4Warning: The inplace keyword in DataFrame.reset_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  observed_in_period_rs.reset_index(inplace=True)  # put obsprefix back
+/home/runner/work/modflow-obs/modflow-obs/mfobs/wells.py:745: RuntimeWarning: invalid value encountered in divide
   in_model_frac = (in_model_len / screen_len)
-/home/runner/work/modflow-obs/modflow-obs/mfobs/heads.py:685: RuntimeWarning: invalid value encountered in divide
-  Tr_frac = T / T.sum(axis=0)
-/home/runner/work/modflow-obs/modflow-obs/mfobs/heads.py:653: RuntimeWarning: invalid value encountered in divide
+/home/runner/work/modflow-obs/modflow-obs/mfobs/wells.py:645: Pandas4Warning: The inplace keyword in DataFrame.sort_values is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  observed_in_period.sort_values(by=[&#39;obsprefix&#39;, &#39;datetime&#39;], inplace=True)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/wells.py:658: Pandas4Warning: The inplace keyword in DataFrame.reset_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  observed_in_period_rs.reset_index(inplace=True)  # put obsprefix back
+/home/runner/work/modflow-obs/modflow-obs/mfobs/wells.py:745: RuntimeWarning: invalid value encountered in divide
   in_model_frac = (in_model_len / screen_len)
-/home/runner/work/modflow-obs/modflow-obs/mfobs/heads.py:685: RuntimeWarning: invalid value encountered in divide
-  Tr_frac = T / T.sum(axis=0)
-/home/runner/work/modflow-obs/modflow-obs/mfobs/heads.py:653: RuntimeWarning: invalid value encountered in divide
+/home/runner/work/modflow-obs/modflow-obs/mfobs/wells.py:645: Pandas4Warning: The inplace keyword in DataFrame.sort_values is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  observed_in_period.sort_values(by=[&#39;obsprefix&#39;, &#39;datetime&#39;], inplace=True)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/wells.py:658: Pandas4Warning: The inplace keyword in DataFrame.reset_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  observed_in_period_rs.reset_index(inplace=True)  # put obsprefix back
+/home/runner/work/modflow-obs/modflow-obs/mfobs/wells.py:745: RuntimeWarning: invalid value encountered in divide
   in_model_frac = (in_model_len / screen_len)
-/home/runner/work/modflow-obs/modflow-obs/mfobs/heads.py:685: RuntimeWarning: invalid value encountered in divide
-  Tr_frac = T / T.sum(axis=0)
-/home/runner/work/modflow-obs/modflow-obs/mfobs/heads.py:653: RuntimeWarning: invalid value encountered in divide
+/home/runner/work/modflow-obs/modflow-obs/mfobs/wells.py:645: Pandas4Warning: The inplace keyword in DataFrame.sort_values is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  observed_in_period.sort_values(by=[&#39;obsprefix&#39;, &#39;datetime&#39;], inplace=True)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/wells.py:658: Pandas4Warning: The inplace keyword in DataFrame.reset_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  observed_in_period_rs.reset_index(inplace=True)  # put obsprefix back
+/home/runner/work/modflow-obs/modflow-obs/mfobs/wells.py:745: RuntimeWarning: invalid value encountered in divide
   in_model_frac = (in_model_len / screen_len)
-/home/runner/work/modflow-obs/modflow-obs/mfobs/heads.py:685: RuntimeWarning: invalid value encountered in divide
-  Tr_frac = T / T.sum(axis=0)
-/home/runner/work/modflow-obs/modflow-obs/mfobs/heads.py:653: RuntimeWarning: invalid value encountered in divide
+/home/runner/work/modflow-obs/modflow-obs/mfobs/wells.py:645: Pandas4Warning: The inplace keyword in DataFrame.sort_values is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  observed_in_period.sort_values(by=[&#39;obsprefix&#39;, &#39;datetime&#39;], inplace=True)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/wells.py:658: Pandas4Warning: The inplace keyword in DataFrame.reset_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  observed_in_period_rs.reset_index(inplace=True)  # put obsprefix back
+/home/runner/work/modflow-obs/modflow-obs/mfobs/wells.py:745: RuntimeWarning: invalid value encountered in divide
   in_model_frac = (in_model_len / screen_len)
-/home/runner/work/modflow-obs/modflow-obs/mfobs/heads.py:685: RuntimeWarning: invalid value encountered in divide
-  Tr_frac = T / T.sum(axis=0)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/wells.py:638: UserWarning: Stress period 8: No observations between start and end dates of 2010-04-01 and 2010-09-30!
+  warnings.warn((&#39;Stress period {}: No observations between start and &#39;
+/home/runner/work/modflow-obs/modflow-obs/mfobs/wells.py:645: Pandas4Warning: The inplace keyword in DataFrame.sort_values is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  observed_in_period.sort_values(by=[&#39;obsprefix&#39;, &#39;datetime&#39;], inplace=True)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/wells.py:658: Pandas4Warning: The inplace keyword in DataFrame.reset_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  observed_in_period_rs.reset_index(inplace=True)  # put obsprefix back
+/home/runner/work/modflow-obs/modflow-obs/mfobs/wells.py:745: RuntimeWarning: invalid value encountered in divide
+  in_model_frac = (in_model_len / screen_len)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/wells.py:645: Pandas4Warning: The inplace keyword in DataFrame.sort_values is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  observed_in_period.sort_values(by=[&#39;obsprefix&#39;, &#39;datetime&#39;], inplace=True)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/wells.py:658: Pandas4Warning: The inplace keyword in DataFrame.reset_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  observed_in_period_rs.reset_index(inplace=True)  # put obsprefix back
+/home/runner/work/modflow-obs/modflow-obs/mfobs/wells.py:745: RuntimeWarning: invalid value encountered in divide
+  in_model_frac = (in_model_len / screen_len)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/wells.py:645: Pandas4Warning: The inplace keyword in DataFrame.sort_values is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  observed_in_period.sort_values(by=[&#39;obsprefix&#39;, &#39;datetime&#39;], inplace=True)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/wells.py:658: Pandas4Warning: The inplace keyword in DataFrame.reset_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  observed_in_period_rs.reset_index(inplace=True)  # put obsprefix back
+/home/runner/work/modflow-obs/modflow-obs/mfobs/wells.py:745: RuntimeWarning: invalid value encountered in divide
+  in_model_frac = (in_model_len / screen_len)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/wells.py:645: Pandas4Warning: The inplace keyword in DataFrame.sort_values is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  observed_in_period.sort_values(by=[&#39;obsprefix&#39;, &#39;datetime&#39;], inplace=True)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/wells.py:658: Pandas4Warning: The inplace keyword in DataFrame.reset_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  observed_in_period_rs.reset_index(inplace=True)  # put obsprefix back
+/home/runner/work/modflow-obs/modflow-obs/mfobs/wells.py:745: RuntimeWarning: invalid value encountered in divide
+  in_model_frac = (in_model_len / screen_len)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/wells.py:645: Pandas4Warning: The inplace keyword in DataFrame.sort_values is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  observed_in_period.sort_values(by=[&#39;obsprefix&#39;, &#39;datetime&#39;], inplace=True)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/wells.py:658: Pandas4Warning: The inplace keyword in DataFrame.reset_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  observed_in_period_rs.reset_index(inplace=True)  # put obsprefix back
+/home/runner/work/modflow-obs/modflow-obs/mfobs/wells.py:745: RuntimeWarning: invalid value encountered in divide
+  in_model_frac = (in_model_len / screen_len)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/wells.py:645: Pandas4Warning: The inplace keyword in DataFrame.sort_values is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  observed_in_period.sort_values(by=[&#39;obsprefix&#39;, &#39;datetime&#39;], inplace=True)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/wells.py:658: Pandas4Warning: The inplace keyword in DataFrame.reset_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  observed_in_period_rs.reset_index(inplace=True)  # put obsprefix back
+/home/runner/work/modflow-obs/modflow-obs/mfobs/wells.py:745: RuntimeWarning: invalid value encountered in divide
+  in_model_frac = (in_model_len / screen_len)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/wells.py:645: Pandas4Warning: The inplace keyword in DataFrame.sort_values is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  observed_in_period.sort_values(by=[&#39;obsprefix&#39;, &#39;datetime&#39;], inplace=True)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/wells.py:658: Pandas4Warning: The inplace keyword in DataFrame.reset_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  observed_in_period_rs.reset_index(inplace=True)  # put obsprefix back
+/home/runner/work/modflow-obs/modflow-obs/mfobs/wells.py:745: RuntimeWarning: invalid value encountered in divide
+  in_model_frac = (in_model_len / screen_len)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/wells.py:645: Pandas4Warning: The inplace keyword in DataFrame.sort_values is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  observed_in_period.sort_values(by=[&#39;obsprefix&#39;, &#39;datetime&#39;], inplace=True)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/wells.py:658: Pandas4Warning: The inplace keyword in DataFrame.reset_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  observed_in_period_rs.reset_index(inplace=True)  # put obsprefix back
+/home/runner/work/modflow-obs/modflow-obs/mfobs/wells.py:745: RuntimeWarning: invalid value encountered in divide
+  in_model_frac = (in_model_len / screen_len)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/wells.py:645: Pandas4Warning: The inplace keyword in DataFrame.sort_values is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  observed_in_period.sort_values(by=[&#39;obsprefix&#39;, &#39;datetime&#39;], inplace=True)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/wells.py:658: Pandas4Warning: The inplace keyword in DataFrame.reset_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  observed_in_period_rs.reset_index(inplace=True)  # put obsprefix back
+/home/runner/work/modflow-obs/modflow-obs/mfobs/wells.py:745: RuntimeWarning: invalid value encountered in divide
+  in_model_frac = (in_model_len / screen_len)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/wells.py:645: Pandas4Warning: The inplace keyword in DataFrame.sort_values is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  observed_in_period.sort_values(by=[&#39;obsprefix&#39;, &#39;datetime&#39;], inplace=True)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/wells.py:658: Pandas4Warning: The inplace keyword in DataFrame.reset_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  observed_in_period_rs.reset_index(inplace=True)  # put obsprefix back
 </pre></div></div>
 </div>
 <div class="nboutput docutils container">
@@ -1049,52 +1207,14 @@ wrote 414 observation instructions to output/processed_head_obs.dat.ins
 </div>
 <div class="output_area stderr docutils container">
 <div class="highlight"><pre>
-/home/runner/work/modflow-obs/modflow-obs/mfobs/heads.py:653: RuntimeWarning: invalid value encountered in divide
+/home/runner/work/modflow-obs/modflow-obs/mfobs/wells.py:745: RuntimeWarning: invalid value encountered in divide
   in_model_frac = (in_model_len / screen_len)
-/home/runner/work/modflow-obs/modflow-obs/mfobs/heads.py:685: RuntimeWarning: invalid value encountered in divide
-  Tr_frac = T / T.sum(axis=0)
-/home/runner/work/modflow-obs/modflow-obs/mfobs/heads.py:578: UserWarning: Stress period 8: No observations between start and end dates of 2010-04-01 and 2010-09-30!
-  warnings.warn((&#39;Stress period {}: No observations between start and &#39;
-/home/runner/work/modflow-obs/modflow-obs/mfobs/heads.py:653: RuntimeWarning: invalid value encountered in divide
-  in_model_frac = (in_model_len / screen_len)
-/home/runner/work/modflow-obs/modflow-obs/mfobs/heads.py:685: RuntimeWarning: invalid value encountered in divide
-  Tr_frac = T / T.sum(axis=0)
-/home/runner/work/modflow-obs/modflow-obs/mfobs/heads.py:653: RuntimeWarning: invalid value encountered in divide
-  in_model_frac = (in_model_len / screen_len)
-/home/runner/work/modflow-obs/modflow-obs/mfobs/heads.py:685: RuntimeWarning: invalid value encountered in divide
-  Tr_frac = T / T.sum(axis=0)
-/home/runner/work/modflow-obs/modflow-obs/mfobs/heads.py:653: RuntimeWarning: invalid value encountered in divide
-  in_model_frac = (in_model_len / screen_len)
-/home/runner/work/modflow-obs/modflow-obs/mfobs/heads.py:685: RuntimeWarning: invalid value encountered in divide
-  Tr_frac = T / T.sum(axis=0)
-/home/runner/work/modflow-obs/modflow-obs/mfobs/heads.py:653: RuntimeWarning: invalid value encountered in divide
-  in_model_frac = (in_model_len / screen_len)
-/home/runner/work/modflow-obs/modflow-obs/mfobs/heads.py:685: RuntimeWarning: invalid value encountered in divide
-  Tr_frac = T / T.sum(axis=0)
-/home/runner/work/modflow-obs/modflow-obs/mfobs/heads.py:653: RuntimeWarning: invalid value encountered in divide
-  in_model_frac = (in_model_len / screen_len)
-/home/runner/work/modflow-obs/modflow-obs/mfobs/heads.py:685: RuntimeWarning: invalid value encountered in divide
-  Tr_frac = T / T.sum(axis=0)
-/home/runner/work/modflow-obs/modflow-obs/mfobs/heads.py:653: RuntimeWarning: invalid value encountered in divide
-  in_model_frac = (in_model_len / screen_len)
-/home/runner/work/modflow-obs/modflow-obs/mfobs/heads.py:685: RuntimeWarning: invalid value encountered in divide
-  Tr_frac = T / T.sum(axis=0)
-/home/runner/work/modflow-obs/modflow-obs/mfobs/heads.py:653: RuntimeWarning: invalid value encountered in divide
-  in_model_frac = (in_model_len / screen_len)
-/home/runner/work/modflow-obs/modflow-obs/mfobs/heads.py:685: RuntimeWarning: invalid value encountered in divide
-  Tr_frac = T / T.sum(axis=0)
-/home/runner/work/modflow-obs/modflow-obs/mfobs/heads.py:653: RuntimeWarning: invalid value encountered in divide
-  in_model_frac = (in_model_len / screen_len)
-/home/runner/work/modflow-obs/modflow-obs/mfobs/heads.py:685: RuntimeWarning: invalid value encountered in divide
-  Tr_frac = T / T.sum(axis=0)
-/home/runner/work/modflow-obs/modflow-obs/mfobs/heads.py:653: RuntimeWarning: invalid value encountered in divide
-  in_model_frac = (in_model_len / screen_len)
-/home/runner/work/modflow-obs/modflow-obs/mfobs/heads.py:685: RuntimeWarning: invalid value encountered in divide
-  Tr_frac = T / T.sum(axis=0)
-/home/runner/work/modflow-obs/modflow-obs/mfobs/heads.py:653: RuntimeWarning: invalid value encountered in divide
-  in_model_frac = (in_model_len / screen_len)
-/home/runner/work/modflow-obs/modflow-obs/mfobs/heads.py:685: RuntimeWarning: invalid value encountered in divide
-  Tr_frac = T / T.sum(axis=0)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/wells.py:886: Pandas4Warning: The inplace keyword in DataFrame.dropna is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  well_obs.dropna(subset=[obs_values_column], axis=0, inplace=True)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/wells.py:953: Pandas4Warning: The inplace keyword in DataFrame.sort_values is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  well_obs.sort_values(by=[&#39;obsprefix&#39;, &#39;per&#39;], inplace=True)
 </pre></div></div>
 </div>
 <div class="nboutput nblast docutils container">
@@ -1254,15 +1374,15 @@ wrote 414 observation instructions to output/processed_head_obs.dat.ins
 <h3>PEST instruction files<a class="headerlink" href="#PEST-instruction-files" title="Link to this heading"></a></h3>
 <p>Can be written in tandem with the processed observation output (<code class="docutils literal notranslate"><span class="pre">write_ins=True</span></code>). This way,</p>
 <ul class="simple">
-<li><p>observation processing functions like <code class="docutils literal notranslate"><span class="pre">get_head_obs</span></code> can be used initially to get an instruction file and a set of observed values for making a PEST control file</p></li>
+<li><p>observation processing functions like <code class="docutils literal notranslate"><span class="pre">get_well_obs</span></code> can be used initially to get an instruction file and a set of observed values for making a PEST control file</p></li>
 <li><p>and subsequently for processing model output during a PEST run, that can then be read by PEST via the instruciton file</p></li>
 </ul>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[15]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s1">&#39;output/processed_head_obs.dat.ins&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">src</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&#39;</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="n">l</span> <span class="k">for</span> <span class="n">l</span> <span class="ow">in</span> <span class="n">src</span><span class="o">.</span><span class="n">readlines</span><span class="p">()[:</span><span class="mi">4</span><span class="p">]]))</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s1">'output/processed_head_obs.dat.ins'</span><span class="p">)</span> <span class="k">as</span> <span class="n">src</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">''</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="n">l</span> <span class="k">for</span> <span class="n">l</span> <span class="ow">in</span> <span class="n">src</span><span class="o">.</span><span class="n">readlines</span><span class="p">()[:</span><span class="mi">4</span><span class="p">]]))</span>
 </pre></div>
 </div>
 </div>
@@ -1285,12 +1405,12 @@ l1 w w w w w w !usgs:333145090261901_201503! w w w w w w w w
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[16]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">site</span> <span class="o">=</span> <span class="s1">&#39;usgs:334420090140101&#39;</span>
-<span class="n">site_values</span> <span class="o">=</span> <span class="n">base_obs</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">base_obs</span><span class="o">.</span><span class="n">obsprefix</span> <span class="o">==</span> <span class="n">site</span><span class="p">,</span> <span class="p">[</span><span class="s1">&#39;datetime&#39;</span><span class="p">,</span> <span class="s1">&#39;obsval&#39;</span><span class="p">,</span> <span class="s1">&#39;sim_obsval&#39;</span><span class="p">,</span> <span class="s1">&#39;obsnme&#39;</span><span class="p">]]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">site</span> <span class="o">=</span> <span class="s1">'usgs:334420090140101'</span>
+<span class="n">site_values</span> <span class="o">=</span> <span class="n">base_obs</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">base_obs</span><span class="o">.</span><span class="n">obsprefix</span> <span class="o">==</span> <span class="n">site</span><span class="p">,</span> <span class="p">[</span><span class="s1">'datetime'</span><span class="p">,</span> <span class="s1">'obsval'</span><span class="p">,</span> <span class="s1">'sim_obsval'</span><span class="p">,</span> <span class="s1">'obsnme'</span><span class="p">]]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
 <span class="n">site_values</span><span class="o">.</span><span class="n">index</span> <span class="o">=</span> <span class="n">site_values</span><span class="o">.</span><span class="n">datetime</span>
-<span class="n">ax</span> <span class="o">=</span> <span class="n">site_values</span><span class="p">[[</span><span class="s1">&#39;obsval&#39;</span><span class="p">,</span> <span class="s1">&#39;sim_obsval&#39;</span><span class="p">]]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">marker</span><span class="o">=</span><span class="s1">&#39;o&#39;</span><span class="p">)</span>
+<span class="n">ax</span> <span class="o">=</span> <span class="n">site_values</span><span class="p">[[</span><span class="s1">'obsval'</span><span class="p">,</span> <span class="s1">'sim_obsval'</span><span class="p">]]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">marker</span><span class="o">=</span><span class="s1">'o'</span><span class="p">)</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="n">site</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">&#39;Head, in meters above sea level&#39;</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'Head, in meters above sea level'</span><span class="p">)</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">grid</span><span class="p">()</span>
 </pre></div>
 </div>
@@ -1306,9 +1426,9 @@ l1 w w w w w w !usgs:333145090261901_201503! w w w w w w w w
 </section>
 <section id="Changes-in-head-through-time">
 <h2>Changes in head through time<a class="headerlink" href="#Changes-in-head-through-time" title="Link to this heading"></a></h2>
-<p>The base values returned by <code class="docutils literal notranslate"><span class="pre">get_head_obs</span></code> can be processed further into temporal head differences:</p>
+<p>The base values returned by <code class="docutils literal notranslate"><span class="pre">get_well_obs</span></code> can be processed further into temporal head differences:</p>
 <ul class="simple">
-<li><p>similar to <code class="docutils literal notranslate"><span class="pre">get_head_obs</span></code> the <code class="docutils literal notranslate"><span class="pre">get_temporal_differences</span></code> function can also write an instruction file in tandem</p></li>
+<li><p>similar to <code class="docutils literal notranslate"><span class="pre">get_well_obs</span></code> the <code class="docutils literal notranslate"><span class="pre">get_temporal_differences</span></code> function can also write an instruction file in tandem</p></li>
 <li><p>by default, sequential differences are computed by subtracting the previous time from the current, so a positive value indicates an increase.</p></li>
 <li><p>Sequential difference observations can help inform PEST about seasonal trends in the observation data.</p></li>
 </ul>
@@ -1320,15 +1440,15 @@ l1 w w w w w w !usgs:333145090261901_201503! w w w w w w w w
 
 <span class="n">thead_diffs</span> <span class="o">=</span> <span class="n">get_temporal_differences</span><span class="p">(</span><span class="n">base_obs</span><span class="p">,</span>
                                        <span class="n">perioddata</span><span class="p">,</span>
-                                       <span class="n">obs_values_col</span><span class="o">=</span><span class="s1">&#39;obsval&#39;</span><span class="p">,</span>
-                                       <span class="n">sim_values_col</span><span class="o">=</span><span class="s1">&#39;sim_obsval&#39;</span><span class="p">,</span>
-                                       <span class="n">variable</span><span class="o">=</span><span class="s1">&#39;head&#39;</span><span class="p">,</span>
+                                       <span class="n">obs_values_col</span><span class="o">=</span><span class="s1">'obsval'</span><span class="p">,</span>
+                                       <span class="n">sim_values_col</span><span class="o">=</span><span class="s1">'sim_obsval'</span><span class="p">,</span>
+                                       <span class="n">variable</span><span class="o">=</span><span class="s1">'head'</span><span class="p">,</span>
                                        <span class="n">write_ins</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-                                       <span class="n">outfile</span><span class="o">=</span><span class="n">output_folder</span> <span class="o">/</span> <span class="s1">&#39;processed_head_obs_tdiffs.dat&#39;</span><span class="p">)</span>
+                                       <span class="n">outfile</span><span class="o">=</span><span class="n">output_folder</span> <span class="o">/</span> <span class="s1">'processed_head_obs_tdiffs.dat'</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
-<div class="nboutput nblast docutils container">
+<div class="nboutput docutils container">
 <div class="prompt empty docutils container">
 </div>
 <div class="output_area docutils container">
@@ -1337,18 +1457,37 @@ wrote 354 observations to output/processed_head_obs_tdiffs.dat
 wrote 354 observation instructions to output/processed_head_obs_tdiffs.dat.ins
 </pre></div></div>
 </div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:1000: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  base_data.drop([f&#39;obs_{variable}&#39;, f&#39;sim_{variable}&#39;,
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:1003: Pandas4Warning: The inplace keyword in DataFrame.rename is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  base_data.rename(columns=renames, inplace=True)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:1115: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  period_diffs.drop([&#39;n&#39;], axis=1, inplace=True, errors=&#39;ignore&#39;)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:1125: Pandas4Warning: The inplace keyword in DataFrame.dropna is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  period_diffs.dropna(axis=0, subset=[&#39;sim_obsval&#39;], inplace=True)
+</pre></div></div>
+</div>
 <section id="plot-temporal-head-differences-for-a-site">
 <h3>plot temporal head differences for a site<a class="headerlink" href="#plot-temporal-head-differences-for-a-site" title="Link to this heading"></a></h3>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[18]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">site</span> <span class="o">=</span> <span class="s1">&#39;usgs:334420090140101&#39;</span>
-<span class="n">site_values</span> <span class="o">=</span> <span class="n">thead_diffs</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">thead_diffs</span><span class="o">.</span><span class="n">obsprefix</span> <span class="o">==</span> <span class="n">site</span><span class="p">,</span> <span class="p">[</span><span class="s1">&#39;datetime&#39;</span><span class="p">,</span> <span class="s1">&#39;obsval&#39;</span><span class="p">,</span> <span class="s1">&#39;sim_obsval&#39;</span><span class="p">,</span> <span class="s1">&#39;obsnme&#39;</span><span class="p">]]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">site</span> <span class="o">=</span> <span class="s1">'usgs:334420090140101'</span>
+<span class="n">site_values</span> <span class="o">=</span> <span class="n">thead_diffs</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">thead_diffs</span><span class="o">.</span><span class="n">obsprefix</span> <span class="o">==</span> <span class="n">site</span><span class="p">,</span> <span class="p">[</span><span class="s1">'datetime'</span><span class="p">,</span> <span class="s1">'obsval'</span><span class="p">,</span> <span class="s1">'sim_obsval'</span><span class="p">,</span> <span class="s1">'obsnme'</span><span class="p">]]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
 <span class="n">site_values</span><span class="o">.</span><span class="n">index</span> <span class="o">=</span> <span class="n">site_values</span><span class="o">.</span><span class="n">datetime</span>
-<span class="n">ax</span> <span class="o">=</span> <span class="n">site_values</span><span class="p">[[</span><span class="s1">&#39;obsval&#39;</span><span class="p">,</span> <span class="s1">&#39;sim_obsval&#39;</span><span class="p">]]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">marker</span><span class="o">=</span><span class="s1">&#39;o&#39;</span><span class="p">)</span>
+<span class="n">ax</span> <span class="o">=</span> <span class="n">site_values</span><span class="p">[[</span><span class="s1">'obsval'</span><span class="p">,</span> <span class="s1">'sim_obsval'</span><span class="p">]]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">marker</span><span class="o">=</span><span class="s1">'o'</span><span class="p">)</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="n">site</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">&#39;Head change, in meters&#39;</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'Head change, in meters'</span><span class="p">)</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">grid</span><span class="p">()</span>
 </pre></div>
 </div>
@@ -1651,23 +1790,42 @@ wrote 354 observation instructions to output/processed_head_obs_tdiffs.dat.ins
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">thead_disp</span> <span class="o">=</span> <span class="n">get_temporal_differences</span><span class="p">(</span><span class="n">base_obs</span><span class="p">,</span>
                                        <span class="n">perioddata</span><span class="p">,</span>
-                                       <span class="n">obs_values_col</span><span class="o">=</span><span class="s1">&#39;obsval&#39;</span><span class="p">,</span>
-                                       <span class="n">sim_values_col</span><span class="o">=</span><span class="s1">&#39;sim_obsval&#39;</span><span class="p">,</span>
-                                       <span class="n">variable</span><span class="o">=</span><span class="s1">&#39;head&#39;</span><span class="p">,</span>
+                                       <span class="n">obs_values_col</span><span class="o">=</span><span class="s1">'obsval'</span><span class="p">,</span>
+                                       <span class="n">sim_values_col</span><span class="o">=</span><span class="s1">'sim_obsval'</span><span class="p">,</span>
+                                       <span class="n">variable</span><span class="o">=</span><span class="s1">'head'</span><span class="p">,</span>
                                        <span class="n">get_displacements</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-                                       <span class="n">displacement_from</span><span class="o">=</span><span class="s1">&#39;2010-01-01&#39;</span><span class="p">,</span>
+                                       <span class="n">displacement_from</span><span class="o">=</span><span class="s1">'2010-01-01'</span><span class="p">,</span>
                                        <span class="n">write_ins</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-                                       <span class="n">outfile</span><span class="o">=</span><span class="n">output_folder</span> <span class="o">/</span> <span class="s1">&#39;processed_head_obs_disp.dat&#39;</span><span class="p">)</span>
+                                       <span class="n">outfile</span><span class="o">=</span><span class="n">output_folder</span> <span class="o">/</span> <span class="s1">'processed_head_obs_disp.dat'</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
-<div class="nboutput nblast docutils container">
+<div class="nboutput docutils container">
 <div class="prompt empty docutils container">
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
 wrote 202 observations to output/processed_head_obs_disp.dat
 wrote 202 observation instructions to output/processed_head_obs_disp.dat.ins
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:1000: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  base_data.drop([f&#39;obs_{variable}&#39;, f&#39;sim_{variable}&#39;,
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:1003: Pandas4Warning: The inplace keyword in DataFrame.rename is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  base_data.rename(columns=renames, inplace=True)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:1115: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  period_diffs.drop([&#39;n&#39;], axis=1, inplace=True, errors=&#39;ignore&#39;)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:1125: Pandas4Warning: The inplace keyword in DataFrame.dropna is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  period_diffs.dropna(axis=0, subset=[&#39;sim_obsval&#39;], inplace=True)
 </pre></div></div>
 </div>
 <section id="Plot-the-displacement-observations">
@@ -1677,15 +1835,15 @@ wrote 202 observation instructions to output/processed_head_obs_disp.dat.ins
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[21]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">site</span> <span class="o">=</span> <span class="s1">&#39;usgs:334420090140101&#39;</span>
-<span class="n">site_values</span> <span class="o">=</span> <span class="n">thead_disp</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">thead_disp</span><span class="o">.</span><span class="n">obsprefix</span> <span class="o">==</span> <span class="n">site</span><span class="p">,</span> <span class="p">[</span><span class="s1">&#39;datetime&#39;</span><span class="p">,</span> <span class="s1">&#39;obsval&#39;</span><span class="p">,</span> <span class="s1">&#39;sim_obsval&#39;</span><span class="p">,</span> <span class="s1">&#39;obsnme&#39;</span><span class="p">]]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">site</span> <span class="o">=</span> <span class="s1">'usgs:334420090140101'</span>
+<span class="n">site_values</span> <span class="o">=</span> <span class="n">thead_disp</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">thead_disp</span><span class="o">.</span><span class="n">obsprefix</span> <span class="o">==</span> <span class="n">site</span><span class="p">,</span> <span class="p">[</span><span class="s1">'datetime'</span><span class="p">,</span> <span class="s1">'obsval'</span><span class="p">,</span> <span class="s1">'sim_obsval'</span><span class="p">,</span> <span class="s1">'obsnme'</span><span class="p">]]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
 
 <span class="c1"># for some reason, pd.DataFrame.plot() incorrectly shifts the xticks in this case</span>
 <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">()</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">site_values</span><span class="o">.</span><span class="n">datetime</span><span class="p">,</span> <span class="n">site_values</span><span class="o">.</span><span class="n">obsval</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s1">&#39;o&#39;</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">site_values</span><span class="o">.</span><span class="n">datetime</span><span class="p">,</span> <span class="n">site_values</span><span class="o">.</span><span class="n">sim_obsval</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s1">&#39;o&#39;</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">site_values</span><span class="o">.</span><span class="n">datetime</span><span class="p">,</span> <span class="n">site_values</span><span class="o">.</span><span class="n">obsval</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s1">'o'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">site_values</span><span class="o">.</span><span class="n">datetime</span><span class="p">,</span> <span class="n">site_values</span><span class="o">.</span><span class="n">sim_obsval</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s1">'o'</span><span class="p">)</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="n">site</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">&#39;Head change, in meters&#39;</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'Head change, in meters'</span><span class="p">)</span>
 <span class="n">fig</span><span class="o">.</span><span class="n">autofmt_xdate</span><span class="p">()</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">grid</span><span class="p">()</span>
 </pre></div>
@@ -1702,9 +1860,9 @@ wrote 202 observation instructions to output/processed_head_obs_disp.dat.ins
 </section>
 <section id="Head-differences-between-sites">
 <h2>Head differences between sites<a class="headerlink" href="#Head-differences-between-sites" title="Link to this heading"></a></h2>
-<p>Similarly, the base values returned by <code class="docutils literal notranslate"><span class="pre">get_head_obs</span></code> can also be processed into spatial head differences. These may represent nested wells, well-lake differences or simply two nearby wells that represent an important head gradient.</p>
+<p>Similarly, the base values returned by <code class="docutils literal notranslate"><span class="pre">get_well_obs</span></code> can also be processed into spatial head differences. These may represent nested wells, well-lake differences or simply two nearby wells that represent an important head gradient.</p>
 <ul class="simple">
-<li><p>similar to <code class="docutils literal notranslate"><span class="pre">get_head_obs</span></code> the <code class="docutils literal notranslate"><span class="pre">get_spatial_differences</span></code> function can also write an instruction file in tandem</p></li>
+<li><p>similar to <code class="docutils literal notranslate"><span class="pre">get_well_obs</span></code> the <code class="docutils literal notranslate"><span class="pre">get_spatial_differences</span></code> function can also write an instruction file in tandem</p></li>
 </ul>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[22]:
@@ -1712,27 +1870,52 @@ wrote 202 observation instructions to output/processed_head_obs_disp.dat.ins
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mfobs.obs</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_spatial_differences</span>
 
-<span class="n">head_difference_sites</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;usgs:333904090123801&#39;</span><span class="p">:</span>  <span class="c1"># well in money, ms</span>
-                         <span class="s1">&#39;usgs:333145090261901&#39;</span>  <span class="c1"># well approx. 15 mi southwest in cone of depression</span>
+<span class="n">head_difference_sites</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'usgs:333904090123801'</span><span class="p">:</span>  <span class="c1"># well in money, ms</span>
+                         <span class="s1">'usgs:333145090261901'</span>  <span class="c1"># well approx. 15 mi southwest in cone of depression</span>
                              <span class="p">}</span>
 
 <span class="n">shead_diffs</span> <span class="o">=</span> <span class="n">get_spatial_differences</span><span class="p">(</span><span class="n">base_obs</span><span class="p">,</span>
                                       <span class="n">perioddata</span><span class="p">,</span>
                                       <span class="n">difference_sites</span><span class="o">=</span><span class="n">head_difference_sites</span><span class="p">,</span>
-                                      <span class="n">obs_values_col</span><span class="o">=</span><span class="s1">&#39;obsval&#39;</span><span class="p">,</span>
-                                      <span class="n">sim_values_col</span><span class="o">=</span><span class="s1">&#39;sim_obsval&#39;</span><span class="p">,</span>
+                                      <span class="n">obs_values_col</span><span class="o">=</span><span class="s1">'obsval'</span><span class="p">,</span>
+                                      <span class="n">sim_values_col</span><span class="o">=</span><span class="s1">'sim_obsval'</span><span class="p">,</span>
                                       <span class="n">write_ins</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-                                      <span class="n">outfile</span><span class="o">=</span><span class="n">output_folder</span> <span class="o">/</span> <span class="s1">&#39;processed_head_obs_sdiffs.dat&#39;</span><span class="p">)</span>
+                                      <span class="n">outfile</span><span class="o">=</span><span class="n">output_folder</span> <span class="o">/</span> <span class="s1">'processed_head_obs_sdiffs.dat'</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
-<div class="nboutput nblast docutils container">
+<div class="nboutput docutils container">
 <div class="prompt empty docutils container">
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
 wrote 3 observations to output/processed_head_obs_sdiffs.dat
 wrote 3 observation instructions to output/processed_head_obs_sdiffs.dat.ins
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+/home/runner/work/modflow-obs/modflow-obs/mfobs/utils.py:148: Pandas4Warning: The inplace keyword in DataFrame.sort_values is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  perioddata.sort_values(by=&#39;time&#39;, kind=&#39;stable&#39;, inplace=True)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:708: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  base_data.drop([#f&#39;obs_{variable}&#39;, f&#39;sim_{variable}&#39;,
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:711: Pandas4Warning: The inplace keyword in DataFrame.rename is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  base_data.rename(columns=renames, inplace=True)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:771: Pandas4Warning: The inplace keyword in DataFrame.rename is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  site_obs.rename(columns={obs_values_col: f&#34;{obs_values_col}2&#34;,  # &#39;obs_head2&#39;,
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:840: Pandas4Warning: The inplace keyword in DataFrame.dropna is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  spatial_differences.dropna(subset=[&#39;obs_diff&#39;, &#39;sim_diff&#39;], axis=0, inplace=True)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:869: Pandas4Warning: The inplace keyword in DataFrame.dropna is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  spatial_differences.dropna(axis=0, subset=[&#39;obsval&#39;], inplace=True)
 </pre></div></div>
 </div>
 <div class="nbinput docutils container">
@@ -1890,11 +2073,11 @@ wrote 3 observation instructions to output/processed_head_obs_sdiffs.dat.ins
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">site</span> <span class="o">=</span> <span class="n">shead_diffs</span><span class="o">.</span><span class="n">obsprefix</span><span class="o">.</span><span class="n">values</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
-<span class="n">site_values</span> <span class="o">=</span> <span class="n">shead_diffs</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">shead_diffs</span><span class="o">.</span><span class="n">obsprefix</span> <span class="o">==</span> <span class="n">site</span><span class="p">,</span> <span class="p">[</span><span class="s1">&#39;datetime&#39;</span><span class="p">,</span> <span class="s1">&#39;obsval&#39;</span><span class="p">,</span> <span class="s1">&#39;sim_obsval&#39;</span><span class="p">,</span> <span class="s1">&#39;obsnme&#39;</span><span class="p">]]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="n">site_values</span> <span class="o">=</span> <span class="n">shead_diffs</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">shead_diffs</span><span class="o">.</span><span class="n">obsprefix</span> <span class="o">==</span> <span class="n">site</span><span class="p">,</span> <span class="p">[</span><span class="s1">'datetime'</span><span class="p">,</span> <span class="s1">'obsval'</span><span class="p">,</span> <span class="s1">'sim_obsval'</span><span class="p">,</span> <span class="s1">'obsnme'</span><span class="p">]]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
 <span class="n">site_values</span><span class="o">.</span><span class="n">index</span> <span class="o">=</span> <span class="n">site_values</span><span class="o">.</span><span class="n">datetime</span>
-<span class="n">ax</span> <span class="o">=</span> <span class="n">site_values</span><span class="p">[[</span><span class="s1">&#39;obsval&#39;</span><span class="p">,</span> <span class="s1">&#39;sim_obsval&#39;</span><span class="p">]]</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span>
+<span class="n">ax</span> <span class="o">=</span> <span class="n">site_values</span><span class="p">[[</span><span class="s1">'obsval'</span><span class="p">,</span> <span class="s1">'sim_obsval'</span><span class="p">]]</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="n">site</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">&#39;Head difference, in meters&#39;</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'Head difference, in meters'</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -1962,18 +2145,76 @@ PosixPath(&#39;../mfobs/tests/data/shellmound/shellmound.sfr.obs.output.csv&#39;
 <span class="n">base_flux_obs</span> <span class="o">=</span> <span class="n">get_base_obs</span><span class="p">(</span><span class="n">perioddata</span><span class="p">,</span>
                              <span class="n">model_output</span><span class="o">=</span><span class="n">sfr_results</span><span class="p">,</span>
                              <span class="n">observed_values_file</span><span class="o">=</span><span class="n">flux_obs</span><span class="p">,</span>
-                             <span class="n">observed_values_site_id_col</span><span class="o">=</span><span class="s1">&#39;site_no&#39;</span><span class="p">,</span>
-                             <span class="n">observed_values_datetime_col</span><span class="o">=</span><span class="s1">&#39;datetime&#39;</span><span class="p">,</span>
-                             <span class="n">observed_values_obsval_col</span><span class="o">=</span><span class="s1">&#39;obsval&#39;</span><span class="p">,</span>
+                             <span class="n">observed_values_site_id_col</span><span class="o">=</span><span class="s1">'site_no'</span><span class="p">,</span>
+                             <span class="n">observed_values_datetime_col</span><span class="o">=</span><span class="s1">'datetime'</span><span class="p">,</span>
+                             <span class="n">observed_values_obsval_col</span><span class="o">=</span><span class="s1">'obsval'</span><span class="p">,</span>
                              <span class="n">label_period_as_steady_state</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
                              <span class="n">steady_state_period_start</span><span class="o">=</span><span class="n">steady_state_period_start</span><span class="p">,</span>
                              <span class="n">steady_state_period_end</span><span class="o">=</span><span class="n">steady_state_period_end</span><span class="p">,</span>
                              <span class="n">write_ins</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-                             <span class="n">outfile</span><span class="o">=</span><span class="n">output_folder</span> <span class="o">/</span> <span class="s1">&#39;processed_flux_obs.dat&#39;</span>
+                             <span class="n">outfile</span><span class="o">=</span><span class="n">output_folder</span> <span class="o">/</span> <span class="s1">'processed_flux_obs.dat'</span>
                              <span class="p">)</span>
 <span class="n">base_flux_obs</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
 </pre></div>
 </div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+/home/runner/work/modflow-obs/modflow-obs/mfobs/utils.py:148: Pandas4Warning: The inplace keyword in DataFrame.sort_values is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  perioddata.sort_values(by=&#39;time&#39;, kind=&#39;stable&#39;, inplace=True)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/modflow.py:341: Pandas4Warning: The inplace keyword in DataFrame.dropna is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  model_output.dropna(subset=[&#39;per&#39;], axis=0, inplace=True)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/modflow.py:456: Pandas4Warning: The inplace keyword in DataFrame.reset_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  stacked.reset_index(drop=True, inplace=True)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/modflow.py:458: Pandas4Warning: The inplace keyword in DataFrame.sort_values is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  stacked.sort_values(by=sort_cols, inplace=True)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/utils.py:148: Pandas4Warning: The inplace keyword in DataFrame.sort_values is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  perioddata.sort_values(by=&#39;time&#39;, kind=&#39;stable&#39;, inplace=True)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:256: Pandas4Warning: The inplace keyword in DataFrame.rename is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  observed.rename(columns=renames, inplace=True)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:352: Pandas4Warning: The inplace keyword in DataFrame.sort_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  observed.sort_index(inplace=True)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:354: Pandas4Warning: The inplace keyword in DataFrame.sort_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  results.sort_index(inplace=True)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:556: Pandas4Warning: The inplace keyword in DataFrame.sort_values is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  data_in_period.sort_values(by=[&#39;obsprefix&#39;, &#39;datetime&#39;], inplace=True)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:567: Pandas4Warning: The inplace keyword in DataFrame.reset_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  data_in_period_rs.reset_index(inplace=True)  # put obsprefix back
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:556: Pandas4Warning: The inplace keyword in DataFrame.sort_values is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  data_in_period.sort_values(by=[&#39;obsprefix&#39;, &#39;datetime&#39;], inplace=True)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:567: Pandas4Warning: The inplace keyword in DataFrame.reset_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  data_in_period_rs.reset_index(inplace=True)  # put obsprefix back
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:556: Pandas4Warning: The inplace keyword in DataFrame.sort_values is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  data_in_period.sort_values(by=[&#39;obsprefix&#39;, &#39;datetime&#39;], inplace=True)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:567: Pandas4Warning: The inplace keyword in DataFrame.reset_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  data_in_period_rs.reset_index(inplace=True)  # put obsprefix back
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:556: Pandas4Warning: The inplace keyword in DataFrame.sort_values is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  data_in_period.sort_values(by=[&#39;obsprefix&#39;, &#39;datetime&#39;], inplace=True)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:567: Pandas4Warning: The inplace keyword in DataFrame.reset_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  data_in_period_rs.reset_index(inplace=True)  # put obsprefix back
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:556: Pandas4Warning: The inplace keyword in DataFrame.sort_values is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  data_in_period.sort_values(by=[&#39;obsprefix&#39;, &#39;datetime&#39;], inplace=True)
+</pre></div></div>
 </div>
 <div class="nboutput docutils container">
 <div class="prompt empty docutils container">
@@ -1986,6 +2227,220 @@ took 0.00s
 Dropping 1 sites with no information
 wrote 53 observations to output/processed_flux_obs.dat
 wrote 53 observation instructions to output/processed_flux_obs.dat.ins
+</pre></div></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:567: Pandas4Warning: The inplace keyword in DataFrame.reset_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  data_in_period_rs.reset_index(inplace=True)  # put obsprefix back
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:556: Pandas4Warning: The inplace keyword in DataFrame.sort_values is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  data_in_period.sort_values(by=[&#39;obsprefix&#39;, &#39;datetime&#39;], inplace=True)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:567: Pandas4Warning: The inplace keyword in DataFrame.reset_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  data_in_period_rs.reset_index(inplace=True)  # put obsprefix back
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:556: Pandas4Warning: The inplace keyword in DataFrame.sort_values is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  data_in_period.sort_values(by=[&#39;obsprefix&#39;, &#39;datetime&#39;], inplace=True)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:567: Pandas4Warning: The inplace keyword in DataFrame.reset_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  data_in_period_rs.reset_index(inplace=True)  # put obsprefix back
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:556: Pandas4Warning: The inplace keyword in DataFrame.sort_values is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  data_in_period.sort_values(by=[&#39;obsprefix&#39;, &#39;datetime&#39;], inplace=True)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:567: Pandas4Warning: The inplace keyword in DataFrame.reset_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  data_in_period_rs.reset_index(inplace=True)  # put obsprefix back
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:556: Pandas4Warning: The inplace keyword in DataFrame.sort_values is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  data_in_period.sort_values(by=[&#39;obsprefix&#39;, &#39;datetime&#39;], inplace=True)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:567: Pandas4Warning: The inplace keyword in DataFrame.reset_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  data_in_period_rs.reset_index(inplace=True)  # put obsprefix back
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:556: Pandas4Warning: The inplace keyword in DataFrame.sort_values is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  data_in_period.sort_values(by=[&#39;obsprefix&#39;, &#39;datetime&#39;], inplace=True)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:567: Pandas4Warning: The inplace keyword in DataFrame.reset_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  data_in_period_rs.reset_index(inplace=True)  # put obsprefix back
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:556: Pandas4Warning: The inplace keyword in DataFrame.sort_values is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  data_in_period.sort_values(by=[&#39;obsprefix&#39;, &#39;datetime&#39;], inplace=True)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:567: Pandas4Warning: The inplace keyword in DataFrame.reset_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  data_in_period_rs.reset_index(inplace=True)  # put obsprefix back
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:556: Pandas4Warning: The inplace keyword in DataFrame.sort_values is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  data_in_period.sort_values(by=[&#39;obsprefix&#39;, &#39;datetime&#39;], inplace=True)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:567: Pandas4Warning: The inplace keyword in DataFrame.reset_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  data_in_period_rs.reset_index(inplace=True)  # put obsprefix back
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:556: Pandas4Warning: The inplace keyword in DataFrame.sort_values is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  data_in_period.sort_values(by=[&#39;obsprefix&#39;, &#39;datetime&#39;], inplace=True)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:567: Pandas4Warning: The inplace keyword in DataFrame.reset_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  data_in_period_rs.reset_index(inplace=True)  # put obsprefix back
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:556: Pandas4Warning: The inplace keyword in DataFrame.sort_values is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  data_in_period.sort_values(by=[&#39;obsprefix&#39;, &#39;datetime&#39;], inplace=True)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:567: Pandas4Warning: The inplace keyword in DataFrame.reset_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  data_in_period_rs.reset_index(inplace=True)  # put obsprefix back
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:556: Pandas4Warning: The inplace keyword in DataFrame.sort_values is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  data_in_period.sort_values(by=[&#39;obsprefix&#39;, &#39;datetime&#39;], inplace=True)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:567: Pandas4Warning: The inplace keyword in DataFrame.reset_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  data_in_period_rs.reset_index(inplace=True)  # put obsprefix back
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:556: Pandas4Warning: The inplace keyword in DataFrame.sort_values is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  data_in_period.sort_values(by=[&#39;obsprefix&#39;, &#39;datetime&#39;], inplace=True)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:567: Pandas4Warning: The inplace keyword in DataFrame.reset_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  data_in_period_rs.reset_index(inplace=True)  # put obsprefix back
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:556: Pandas4Warning: The inplace keyword in DataFrame.sort_values is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  data_in_period.sort_values(by=[&#39;obsprefix&#39;, &#39;datetime&#39;], inplace=True)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:567: Pandas4Warning: The inplace keyword in DataFrame.reset_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  data_in_period_rs.reset_index(inplace=True)  # put obsprefix back
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:556: Pandas4Warning: The inplace keyword in DataFrame.sort_values is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  data_in_period.sort_values(by=[&#39;obsprefix&#39;, &#39;datetime&#39;], inplace=True)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:567: Pandas4Warning: The inplace keyword in DataFrame.reset_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  data_in_period_rs.reset_index(inplace=True)  # put obsprefix back
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:556: Pandas4Warning: The inplace keyword in DataFrame.sort_values is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  data_in_period.sort_values(by=[&#39;obsprefix&#39;, &#39;datetime&#39;], inplace=True)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:567: Pandas4Warning: The inplace keyword in DataFrame.reset_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  data_in_period_rs.reset_index(inplace=True)  # put obsprefix back
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:556: Pandas4Warning: The inplace keyword in DataFrame.sort_values is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  data_in_period.sort_values(by=[&#39;obsprefix&#39;, &#39;datetime&#39;], inplace=True)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:567: Pandas4Warning: The inplace keyword in DataFrame.reset_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  data_in_period_rs.reset_index(inplace=True)  # put obsprefix back
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:556: Pandas4Warning: The inplace keyword in DataFrame.sort_values is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  data_in_period.sort_values(by=[&#39;obsprefix&#39;, &#39;datetime&#39;], inplace=True)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:567: Pandas4Warning: The inplace keyword in DataFrame.reset_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  data_in_period_rs.reset_index(inplace=True)  # put obsprefix back
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:556: Pandas4Warning: The inplace keyword in DataFrame.sort_values is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  data_in_period.sort_values(by=[&#39;obsprefix&#39;, &#39;datetime&#39;], inplace=True)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:567: Pandas4Warning: The inplace keyword in DataFrame.reset_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  data_in_period_rs.reset_index(inplace=True)  # put obsprefix back
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:556: Pandas4Warning: The inplace keyword in DataFrame.sort_values is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  data_in_period.sort_values(by=[&#39;obsprefix&#39;, &#39;datetime&#39;], inplace=True)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:567: Pandas4Warning: The inplace keyword in DataFrame.reset_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  data_in_period_rs.reset_index(inplace=True)  # put obsprefix back
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:556: Pandas4Warning: The inplace keyword in DataFrame.sort_values is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  data_in_period.sort_values(by=[&#39;obsprefix&#39;, &#39;datetime&#39;], inplace=True)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:567: Pandas4Warning: The inplace keyword in DataFrame.reset_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  data_in_period_rs.reset_index(inplace=True)  # put obsprefix back
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:556: Pandas4Warning: The inplace keyword in DataFrame.sort_values is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  data_in_period.sort_values(by=[&#39;obsprefix&#39;, &#39;datetime&#39;], inplace=True)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:567: Pandas4Warning: The inplace keyword in DataFrame.reset_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  data_in_period_rs.reset_index(inplace=True)  # put obsprefix back
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:556: Pandas4Warning: The inplace keyword in DataFrame.sort_values is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  data_in_period.sort_values(by=[&#39;obsprefix&#39;, &#39;datetime&#39;], inplace=True)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:567: Pandas4Warning: The inplace keyword in DataFrame.reset_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  data_in_period_rs.reset_index(inplace=True)  # put obsprefix back
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:556: Pandas4Warning: The inplace keyword in DataFrame.sort_values is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  data_in_period.sort_values(by=[&#39;obsprefix&#39;, &#39;datetime&#39;], inplace=True)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:567: Pandas4Warning: The inplace keyword in DataFrame.reset_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  data_in_period_rs.reset_index(inplace=True)  # put obsprefix back
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:556: Pandas4Warning: The inplace keyword in DataFrame.sort_values is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  data_in_period.sort_values(by=[&#39;obsprefix&#39;, &#39;datetime&#39;], inplace=True)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:567: Pandas4Warning: The inplace keyword in DataFrame.reset_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  data_in_period_rs.reset_index(inplace=True)  # put obsprefix back
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:556: Pandas4Warning: The inplace keyword in DataFrame.sort_values is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  data_in_period.sort_values(by=[&#39;obsprefix&#39;, &#39;datetime&#39;], inplace=True)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:567: Pandas4Warning: The inplace keyword in DataFrame.reset_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  data_in_period_rs.reset_index(inplace=True)  # put obsprefix back
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:556: Pandas4Warning: The inplace keyword in DataFrame.sort_values is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  data_in_period.sort_values(by=[&#39;obsprefix&#39;, &#39;datetime&#39;], inplace=True)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:567: Pandas4Warning: The inplace keyword in DataFrame.reset_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  data_in_period_rs.reset_index(inplace=True)  # put obsprefix back
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:556: Pandas4Warning: The inplace keyword in DataFrame.sort_values is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  data_in_period.sort_values(by=[&#39;obsprefix&#39;, &#39;datetime&#39;], inplace=True)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:567: Pandas4Warning: The inplace keyword in DataFrame.reset_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  data_in_period_rs.reset_index(inplace=True)  # put obsprefix back
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:556: Pandas4Warning: The inplace keyword in DataFrame.sort_values is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  data_in_period.sort_values(by=[&#39;obsprefix&#39;, &#39;datetime&#39;], inplace=True)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:567: Pandas4Warning: The inplace keyword in DataFrame.reset_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  data_in_period_rs.reset_index(inplace=True)  # put obsprefix back
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:556: Pandas4Warning: The inplace keyword in DataFrame.sort_values is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  data_in_period.sort_values(by=[&#39;obsprefix&#39;, &#39;datetime&#39;], inplace=True)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:567: Pandas4Warning: The inplace keyword in DataFrame.reset_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  data_in_period_rs.reset_index(inplace=True)  # put obsprefix back
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:556: Pandas4Warning: The inplace keyword in DataFrame.sort_values is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  data_in_period.sort_values(by=[&#39;obsprefix&#39;, &#39;datetime&#39;], inplace=True)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:567: Pandas4Warning: The inplace keyword in DataFrame.reset_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  data_in_period_rs.reset_index(inplace=True)  # put obsprefix back
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:556: Pandas4Warning: The inplace keyword in DataFrame.sort_values is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  data_in_period.sort_values(by=[&#39;obsprefix&#39;, &#39;datetime&#39;], inplace=True)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:567: Pandas4Warning: The inplace keyword in DataFrame.reset_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  data_in_period_rs.reset_index(inplace=True)  # put obsprefix back
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:556: Pandas4Warning: The inplace keyword in DataFrame.sort_values is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  data_in_period.sort_values(by=[&#39;obsprefix&#39;, &#39;datetime&#39;], inplace=True)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:567: Pandas4Warning: The inplace keyword in DataFrame.reset_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  data_in_period_rs.reset_index(inplace=True)  # put obsprefix back
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:556: Pandas4Warning: The inplace keyword in DataFrame.sort_values is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  data_in_period.sort_values(by=[&#39;obsprefix&#39;, &#39;datetime&#39;], inplace=True)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:567: Pandas4Warning: The inplace keyword in DataFrame.reset_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  data_in_period_rs.reset_index(inplace=True)  # put obsprefix back
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:556: Pandas4Warning: The inplace keyword in DataFrame.sort_values is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  data_in_period.sort_values(by=[&#39;obsprefix&#39;, &#39;datetime&#39;], inplace=True)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:567: Pandas4Warning: The inplace keyword in DataFrame.reset_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  data_in_period_rs.reset_index(inplace=True)  # put obsprefix back
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:479: Pandas4Warning: The inplace keyword in DataFrame.dropna is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  obsdata.dropna(subset=[output_obs_values_column], axis=0, inplace=True)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:533: Pandas4Warning: The inplace keyword in DataFrame.sort_values is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  base_obs.sort_values(by=[&#39;obsprefix&#39;, &#39;per&#39;], inplace=True)
 </pre></div></div>
 </div>
 <div class="nboutput nblast docutils container">
@@ -2115,12 +2570,12 @@ Length: 3, dtype: str
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[28]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">site</span> <span class="o">=</span> <span class="s1">&#39;07281600&#39;</span>
-<span class="n">site_values</span> <span class="o">=</span> <span class="n">base_flux_obs</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">base_flux_obs</span><span class="o">.</span><span class="n">obsprefix</span> <span class="o">==</span> <span class="n">site</span><span class="p">,</span> <span class="p">[</span><span class="s1">&#39;datetime&#39;</span><span class="p">,</span> <span class="s1">&#39;obsval&#39;</span><span class="p">,</span> <span class="s1">&#39;sim_obsval&#39;</span><span class="p">,</span> <span class="s1">&#39;obsnme&#39;</span><span class="p">]]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">site</span> <span class="o">=</span> <span class="s1">'07281600'</span>
+<span class="n">site_values</span> <span class="o">=</span> <span class="n">base_flux_obs</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">base_flux_obs</span><span class="o">.</span><span class="n">obsprefix</span> <span class="o">==</span> <span class="n">site</span><span class="p">,</span> <span class="p">[</span><span class="s1">'datetime'</span><span class="p">,</span> <span class="s1">'obsval'</span><span class="p">,</span> <span class="s1">'sim_obsval'</span><span class="p">,</span> <span class="s1">'obsnme'</span><span class="p">]]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
 <span class="n">site_values</span><span class="o">.</span><span class="n">index</span> <span class="o">=</span> <span class="n">site_values</span><span class="o">.</span><span class="n">datetime</span>
-<span class="n">ax</span> <span class="o">=</span> <span class="n">site_values</span><span class="p">[[</span><span class="s1">&#39;obsval&#39;</span><span class="p">,</span> <span class="s1">&#39;sim_obsval&#39;</span><span class="p">]]</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span>
+<span class="n">ax</span> <span class="o">=</span> <span class="n">site_values</span><span class="p">[[</span><span class="s1">'obsval'</span><span class="p">,</span> <span class="s1">'sim_obsval'</span><span class="p">]]</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="n">site</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">&#39;Base flow, in $m^3/d$&#39;</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'Base flow, in $m^3/d$'</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -2793,21 +3248,40 @@ Text(0, 0.5, &#39;Base flow, in $m^3/d$&#39;)
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">flux_tdiff</span> <span class="o">=</span> <span class="n">get_temporal_differences</span><span class="p">(</span><span class="n">base_flux_obs</span><span class="p">,</span>
                                       <span class="n">perioddata</span><span class="p">,</span>
-                                      <span class="n">obs_values_col</span><span class="o">=</span><span class="s1">&#39;obsval&#39;</span><span class="p">,</span>
-                                      <span class="n">sim_values_col</span><span class="o">=</span><span class="s1">&#39;sim_obsval&#39;</span><span class="p">,</span>
-                                      <span class="n">variable</span><span class="o">=</span><span class="s1">&#39;flux&#39;</span><span class="p">,</span>
+                                      <span class="n">obs_values_col</span><span class="o">=</span><span class="s1">'obsval'</span><span class="p">,</span>
+                                      <span class="n">sim_values_col</span><span class="o">=</span><span class="s1">'sim_obsval'</span><span class="p">,</span>
+                                      <span class="n">variable</span><span class="o">=</span><span class="s1">'flux'</span><span class="p">,</span>
                                       <span class="n">write_ins</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-                                      <span class="n">outfile</span><span class="o">=</span><span class="n">output_folder</span> <span class="o">/</span> <span class="s1">&#39;processed_flux_obs_tdiffs.dat&#39;</span><span class="p">)</span>
+                                      <span class="n">outfile</span><span class="o">=</span><span class="n">output_folder</span> <span class="o">/</span> <span class="s1">'processed_flux_obs_tdiffs.dat'</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
-<div class="nboutput nblast docutils container">
+<div class="nboutput docutils container">
 <div class="prompt empty docutils container">
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
 wrote 47 observations to output/processed_flux_obs_tdiffs.dat
 wrote 47 observation instructions to output/processed_flux_obs_tdiffs.dat.ins
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:1000: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  base_data.drop([f&#39;obs_{variable}&#39;, f&#39;sim_{variable}&#39;,
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:1003: Pandas4Warning: The inplace keyword in DataFrame.rename is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  base_data.rename(columns=renames, inplace=True)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:1115: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  period_diffs.drop([&#39;n&#39;], axis=1, inplace=True, errors=&#39;ignore&#39;)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:1125: Pandas4Warning: The inplace keyword in DataFrame.dropna is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  period_diffs.dropna(axis=0, subset=[&#39;sim_obsval&#39;], inplace=True)
 </pre></div></div>
 </div>
 <div class="nbinput docutils container">
@@ -2928,10 +3402,10 @@ wrote 47 observation instructions to output/processed_flux_obs_tdiffs.dat.ins
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">flux_tdiff</span><span class="o">.</span><span class="n">index</span> <span class="o">=</span> <span class="n">flux_tdiff</span><span class="o">.</span><span class="n">datetime</span>
-<span class="n">site</span> <span class="o">=</span> <span class="s1">&#39;07281600&#39;</span>
+<span class="n">site</span> <span class="o">=</span> <span class="s1">'07281600'</span>
 <span class="n">site_data</span> <span class="o">=</span> <span class="n">flux_tdiff</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">flux_tdiff</span><span class="o">.</span><span class="n">obsprefix</span> <span class="o">==</span> <span class="n">site</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
-<span class="n">ax</span> <span class="o">=</span> <span class="n">site_data</span><span class="p">[[</span><span class="s1">&#39;obsval&#39;</span><span class="p">,</span> <span class="s1">&#39;sim_obsval&#39;</span><span class="p">]]</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">&#39;Change in streamflow, $m^3/d$&#39;</span><span class="p">)</span>
+<span class="n">ax</span> <span class="o">=</span> <span class="n">site_data</span><span class="p">[[</span><span class="s1">'obsval'</span><span class="p">,</span> <span class="s1">'sim_obsval'</span><span class="p">]]</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'Change in streamflow, $m^3/d$'</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -2962,18 +3436,43 @@ Text(0, 0.5, &#39;Change in streamflow, $m^3/d$&#39;)
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[33]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">flux_difference_sites</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;07288500&#39;</span><span class="p">:</span>   <span class="c1"># sunflower r. at sunflower</span>
-                         <span class="s1">&#39;07288280&#39;</span>  <span class="c1"># sunflower r. at merigold</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">flux_difference_sites</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'07288500'</span><span class="p">:</span>   <span class="c1"># sunflower r. at sunflower</span>
+                         <span class="s1">'07288280'</span>  <span class="c1"># sunflower r. at merigold</span>
                          <span class="p">}</span>
 
 <span class="n">flux_sdiff</span> <span class="o">=</span> <span class="n">get_spatial_differences</span><span class="p">(</span><span class="n">base_flux_obs</span><span class="p">,</span> <span class="n">perioddata</span><span class="p">,</span>
                                      <span class="n">flux_difference_sites</span><span class="p">,</span>
-                                     <span class="n">obs_values_col</span><span class="o">=</span><span class="s1">&#39;obsval&#39;</span><span class="p">,</span>
-                                     <span class="n">sim_values_col</span><span class="o">=</span><span class="s1">&#39;sim_obsval&#39;</span><span class="p">,</span>
+                                     <span class="n">obs_values_col</span><span class="o">=</span><span class="s1">'obsval'</span><span class="p">,</span>
+                                     <span class="n">sim_values_col</span><span class="o">=</span><span class="s1">'sim_obsval'</span><span class="p">,</span>
                                      <span class="n">write_ins</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-                                     <span class="n">outfile</span><span class="o">=</span><span class="n">output_folder</span> <span class="o">/</span> <span class="s1">&#39;processed_flux_obs_sdiffs.dat&#39;</span><span class="p">)</span>
+                                     <span class="n">outfile</span><span class="o">=</span><span class="n">output_folder</span> <span class="o">/</span> <span class="s1">'processed_flux_obs_sdiffs.dat'</span><span class="p">)</span>
 </pre></div>
 </div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+/home/runner/work/modflow-obs/modflow-obs/mfobs/utils.py:148: Pandas4Warning: The inplace keyword in DataFrame.sort_values is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  perioddata.sort_values(by=&#39;time&#39;, kind=&#39;stable&#39;, inplace=True)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:708: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  base_data.drop([#f&#39;obs_{variable}&#39;, f&#39;sim_{variable}&#39;,
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:711: Pandas4Warning: The inplace keyword in DataFrame.rename is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  base_data.rename(columns=renames, inplace=True)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:771: Pandas4Warning: The inplace keyword in DataFrame.rename is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  site_obs.rename(columns={obs_values_col: f&#34;{obs_values_col}2&#34;,  # &#39;obs_head2&#39;,
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:840: Pandas4Warning: The inplace keyword in DataFrame.dropna is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  spatial_differences.dropna(subset=[&#39;obs_diff&#39;, &#39;sim_diff&#39;], axis=0, inplace=True)
+/home/runner/work/modflow-obs/modflow-obs/mfobs/obs.py:869: Pandas4Warning: The inplace keyword in DataFrame.dropna is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  spatial_differences.dropna(axis=0, subset=[&#39;obsval&#39;], inplace=True)
+</pre></div></div>
 </div>
 <div class="nboutput nblast docutils container">
 <div class="prompt empty docutils container">
@@ -3157,8 +3656,8 @@ wrote 17 observation instructions to output/processed_flux_obs_sdiffs.dat.ins
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">flux_sdiff</span><span class="o">.</span><span class="n">index</span> <span class="o">=</span> <span class="n">flux_sdiff</span><span class="o">.</span><span class="n">datetime</span>
-<span class="n">ax</span> <span class="o">=</span> <span class="n">flux_sdiff</span><span class="p">[[</span><span class="s1">&#39;obs_diff&#39;</span><span class="p">,</span> <span class="s1">&#39;sim_diff&#39;</span><span class="p">]]</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">&#39;Gain in streamflow, $m^3/d$&#39;</span><span class="p">)</span>
+<span class="n">ax</span> <span class="o">=</span> <span class="n">flux_sdiff</span><span class="p">[[</span><span class="s1">'obs_diff'</span><span class="p">,</span> <span class="s1">'sim_diff'</span><span class="p">]]</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'Gain in streamflow, $m^3/d$'</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -3201,7 +3700,7 @@ Text(0, 0.5, &#39;Gain in streamflow, $m^3/d$&#39;)
 
   <div role="contentinfo">
     <p>
-      <span class="lastupdated">Last updated on Jun 16, 2026.
+      <span class="lastupdated">Last updated on Dec 10, 2026.
       </span></p>
   </div>
 

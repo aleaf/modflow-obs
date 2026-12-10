@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PRMS-related functions &mdash; modflow-obs 0.post109.dev0+g0acc151 documentation</title>
+  <title>PRMS-related functions &mdash; modflow-obs 0.post119.dev0+g20eaa00 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
@@ -15,9 +15,9 @@
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=9e968a66"></script>
-      <script src="../_static/doctools.js?v=9bcbadda"></script>
-      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/documentation_options.js?v=2472e380"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
       <script src="../_static/copybutton.js?v=f281be69"></script>
       <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -60,7 +60,7 @@
 <p class="caption" role="heading"><span class="caption-text">Code reference</span></p>
 <ul class="current">
 <li class="toctree-l1 current"><a class="reference internal" href="index.html"> Modules</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="mfobs.heads.html">Head observations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mfobs.wells.html">Well observations</a></li>
 <li class="toctree-l2"><a class="reference internal" href="mfobs.sep.html">Hydrograph separation functions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="mfobs.modflow.html">MODFLOW-related functions</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">PRMS-related functions</a><ul>
@@ -116,7 +116,7 @@
 <span id="prms-related-functions"></span><h1>PRMS-related functions<a class="headerlink" href="#module-mfobs.prms" title="Link to this heading"></a></h1>
 <dl class="py function">
 <dt class="sig sig-object py" id="mfobs.prms.get_prms_statvar_obs">
-<span class="sig-prename descclassname"><span class="pre">mfobs.prms.</span></span><span class="sig-name descname"><span class="pre">get_prms_statvar_obs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">perioddata</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">statvar_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">statvar_sitenames</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">obsnme_date_suffix</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">obsnme_suffix_format</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'%Y%m%d'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">abs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mfobs/prms.html#get_prms_statvar_obs"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mfobs.prms.get_prms_statvar_obs" title="Link to this definition"></a></dt>
+<span class="sig-prename descclassname"><span class="pre">mfobs.prms.</span></span><span class="sig-name descname"><span class="pre">get_prms_statvar_obs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">perioddata</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">statvar_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">statvar_sitenames</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">obsnme_date_suffix</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">obsnme_suffix_format</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'%Y%m%d'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">enfore_absolute_values</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mfobs/prms.html#get_prms_statvar_obs"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mfobs.prms.get_prms_statvar_obs" title="Link to this definition"></a></dt>
 <dd><p>Read raw PRMS statvar observation output from text file table with
 times along the row axis and observation sites along the column axis. Reshape
 (stack) results to be n times x n sites rows, with a single observation value
@@ -148,7 +148,7 @@ which would yield <code class="docutils literal notranslate"><span class="pre">'
 should be a decimal format in the “new-style” string format
 (e.g. ‘{:03d}’, which would yield <code class="docutils literal notranslate"><span class="pre">'001'</span></code> for an elapsed time of 1 day.)</p>
 </dd>
-<dt><strong>abs</strong><span class="classifier">bool, optional</span></dt><dd><p>Option to convert simulated values to absolute values</p>
+<dt><strong>enfore_absolute_values</strong><span class="classifier">bool, optional</span></dt><dd><p>Option to convert simulated values to absolute values</p>
 </dd>
 </dl>
 </dd>
@@ -225,7 +225,7 @@ and columns: <em>site1, site2, …</em></p>
 
   <div role="contentinfo">
     <p>
-      <span class="lastupdated">Last updated on Jun 16, 2026.
+      <span class="lastupdated">Last updated on Dec 10, 2026.
       </span></p>
   </div>
 
