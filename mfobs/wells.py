@@ -40,7 +40,7 @@ def get_well_obs(perioddata, modelgrid_transform, model_output,
                  min_open_interval_frac_in_model=0.5,
                  unit_conversion_mult=None, log_results=False,
                  verbose=True, write_ins=False, outfile=None):
-    """Post-processes model output to be read by PEST, and optionally,
+    r"""Post-processes model output to be read by PEST, and optionally,
     writes a corresponding PEST instruction file. Reads model output
     using get_mf6_single_variable_obs(). General paradigm is to include all model
     layers in the MODFLOW input for each observation, and then post-process the model
@@ -631,7 +631,7 @@ def get_well_obs(perioddata, modelgrid_transform, model_output,
                           for prefix in data.obsprefix]
         data.index = data['obsnme']
         
-        observed_in_period = observed.sort_index().loc[start:end].reset_index(drop=True)
+        observed_in_period = observed[observed.index.notnull()].sort_index().loc[start:end].reset_index(drop=True)
        
         # No forecast observations and no observed values in period
         if verbose and (forecast_sites is None) and (len(observed_in_period) == 0):
