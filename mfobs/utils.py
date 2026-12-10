@@ -47,7 +47,7 @@ def set_period_start_end_dates(perioddata):
      - If successive transient stress periods overlap
        (e.g., 3/1/2020 -> 4/1/2020 and 3/15/2020 -> 4/15/2020), set the overlapping end
        dates to a day before the next start date.
-     - If an (elapsed) 'time' column is supplied, treat that as definitive, and adjust transient start_
+     - If an (elapsed) 'time' column is supplied, treat that as definitive, and adjust transient start_datetimes
        and end_datetimes accordingly. Values in the time column are assumed to be model (MODFLOW)
        time at the end of the current stress period or timestep. MODFLOW time includes time lengths assigned
        to steady-state stress periods. If perioddata has an index named 'time' instead of a 'time' column,
@@ -75,12 +75,12 @@ def set_period_start_end_dates(perioddata):
          at least 1 day. For example, a 1-day steady-state period starting on 1/1/2020
          followed by a transient period starting on 1/1/2020 is allowed.
 
-     - Steady-state stress periods are treated independently; their start_ and end_datetimes
+     - Steady-state stress periods are treated independently; their start_datetimes and end_datetimes
        are left as-is unless no end_datetime column is provided, in which case end_datetimes are computed
        from start_datetime and time. End dates for transient periods preceding a steady-state period are not adjusted to
        align with the subsequent steady-state period.
      - Sub-daily periods or timesteps: if any period or timestep length is not a whole number of days,
-       or any input start_ or end_datetime is not at midnight, the whole table is treated as sub-daily.
+       or any input start_datetime or end_datetime is not at midnight, the whole table is treated as sub-daily.
        In that case, end_datetimes are set to one second before the next start (instead of one day before),
        and the last end_datetime is its start_datetime + length - 1 second.
 
@@ -101,7 +101,7 @@ def set_period_start_end_dates(perioddata):
     -------
     Operates on perioddata in-place.
 
-        - start_ and end_datetimes are formatted as '%Y-%m-%d' strings if all periods or timesteps
+        - start_datetimes and end_datetimes are formatted as '%Y-%m-%d' strings if all periods or timesteps
           are whole days, or as '%Y-%m-%d %H:%M:%S' strings otherwise (the format is the same for the whole table).
         - Rows are sorted by time.
         - An integer time column stays integer; a time column computed from dates is float.

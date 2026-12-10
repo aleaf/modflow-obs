@@ -468,12 +468,14 @@ def solute_obs_input(tmp_path):
          'obgnme': 'chloride'})
 
     class SoluteObsInput:
+        observed_df = observed
         def get_well_obs(self, **kwargs):
             # copies, because get_well_obs modifies the observed values in place
+            kwargs.setdefault('observed_values_file', observed)
+            kwargs['observed_values_file'] = kwargs['observed_values_file'].copy()
             return get_well_obs(perioddata, 
                                 modelgrid_transform=affine.Affine(100., 0., 0., 0., -100., 1000.),
                                 model_output=model_output.copy(),
-                                observed_values_file=observed.copy(),
                                 gwf_obs_input_file=None,
                                 observed_values_layer_col='layer',
                                 outfile=tmp_path / 'solute_obs.dat',
@@ -523,3 +525,15 @@ def test_get_well_obs_row_column_indices(solute_obs_input):
     # well_a at x=350, y=850; well_b at x=750, y=450
     assert result['i'].tolist() == [1, 1, 1, 5, 5, 5]
     assert result['j'].tolist() == [3, 3, 3, 7, 7, 7]
+
+
+def test_get_well_obs_missing_dates(solute_obs_input):
+    """Rows in observed_values_file without a date (e.g. forecast sites with
+    location and screen information but no measurements) don't raise an error."""
+    undated = pd.DataFrame({'obsprefix': ['well_c'], 'datetime': [pd.NaT],
+                            'obsval': [np.nan], 'x': [550.], 'y': [650.],
+                            'layer': [0], 'obgnme': ['chloride']})
+    observed = pd.concat([solute_obs_input.observed_df, undated], ignore_index=True)
+    result = solute_obs_input.get_well_obs(observed_values_file=observed,
+                                           forecast_sites=['well_c'])
+    assert {'well_a', 'well_b'}.issubset(result['obsprefix'])
