@@ -6,18 +6,18 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MODFLOW-related functions &mdash; modflow-obs 0.post106.dev0+g4ac17d6 documentation</title>
+  <title>MODFLOW-related functions &mdash; modflow-obs 0.post119.dev0+g9387f20 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
-      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
       <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
 
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=6454dced"></script>
-      <script src="../_static/doctools.js?v=9bcbadda"></script>
-      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/documentation_options.js?v=5e2d3b57"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
       <script src="../_static/copybutton.js?v=f281be69"></script>
       <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -60,7 +60,7 @@
 <p class="caption" role="heading"><span class="caption-text">Code reference</span></p>
 <ul class="current">
 <li class="toctree-l1 current"><a class="reference internal" href="index.html"> Modules</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="mfobs.heads.html">Head observations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mfobs.wells.html">Well observations</a></li>
 <li class="toctree-l2"><a class="reference internal" href="mfobs.sep.html">Hydrograph separation functions</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">MODFLOW-related functions</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#mfobs.modflow.add_timesteps_to_perioddata"><code class="docutils literal notranslate"><span class="pre">add_timesteps_to_perioddata()</span></code></a></li>
@@ -161,9 +161,14 @@ block, and so on.</p>
 <dd><p>Return the row and column of a point or sequence of points
 in real-world coordinates. Uses the affine package. Basically,</p>
 <ul class="simple">
-<li><p>to get an x, y: transform * (col, row)</p></li>
-<li><p>the inverse, ~transform * (x, y) returns a fractional i, j location on the grid</p></li>
+<li><p>applying the transform to a (col, row) location returns the x, y location</p></li>
+<li><p>applying the inverse, <code class="docutils literal notranslate"><span class="pre">~transform</span></code>, to an (x, y) location returns the
+fractional (col, row) location on the grid</p></li>
 </ul>
+<p>(In affine 3.0 and later, the transform is applied to a location with the <code class="docutils literal notranslate"><span class="pre">&#64;</span></code> operator;
+in earlier versions, with the <code class="docutils literal notranslate"><span class="pre">*</span></code> operator, which is deprecated in affine 3.0.
+This function applies the inverse transform using its coefficients,
+so it works in both.)</p>
 <dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl>
@@ -174,12 +179,21 @@ via the <code class="xref py py-meth docutils literal notranslate"><span class="
                                   <span class="mf">0.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">1000.0</span><span class="p">,</span> <span class="mi">1205285</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>for a uniform spacing of 1000 and upper left corner of 500955, 1205285
-with a rotation of 45 degrees, counter-clockwise about the upper left corner:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">modelgrid_transform</span><span class="o">=</span><span class="n">affine</span><span class="o">.</span><span class="n">Affine</span><span class="p">(</span><span class="mf">1000.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mi">500955</span><span class="p">,</span>
-                                  <span class="mf">0.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">1000.0</span><span class="p">,</span> <span class="mi">1205285</span><span class="p">)</span><span class="o">.</span><span class="n">rotation</span><span class="p">(</span><span class="mf">45.</span><span class="p">)</span>
+<p>for a uniform spacing of 1000 and upper left corner of 500955, 1205285.
+For the same grid with a rotation of 45 degrees counter-clockwise
+about the upper left corner (the MODFLOW <code class="docutils literal notranslate"><span class="pre">angrot</span></code> convention),
+apply a rotation about the upper left corner to the grid transform,
+after the cell sizes (<code class="docutils literal notranslate"><span class="pre">Affine.rotation</span></code> is a class method that returns a rotation matrix only;
+it doesn’t rotate the transform that it is called from). Use the <code class="docutils literal notranslate"><span class="pre">&#64;</span></code>
+operator in affine 3.0 and later, or <code class="docutils literal notranslate"><span class="pre">*</span></code> in earlier versions:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">grid_transform</span> <span class="o">=</span> <span class="n">affine</span><span class="o">.</span><span class="n">Affine</span><span class="p">(</span><span class="mf">1000.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mi">500955</span><span class="p">,</span>
+                               <span class="mf">0.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">1000.0</span><span class="p">,</span> <span class="mi">1205285</span><span class="p">)</span>
+<span class="n">rotation</span> <span class="o">=</span> <span class="n">affine</span><span class="o">.</span><span class="n">Affine</span><span class="o">.</span><span class="n">rotation</span><span class="p">(</span><span class="mf">45.</span><span class="p">,</span> <span class="n">pivot</span><span class="o">=</span><span class="p">(</span><span class="mi">500955</span><span class="p">,</span> <span class="mi">1205285</span><span class="p">))</span>
+<span class="n">modelgrid_transform</span> <span class="o">=</span> <span class="n">rotation</span> <span class="o">@</span> <span class="n">grid_transform</span>
 </pre></div>
 </div>
+<p>(Rotating before applying the cell sizes would skew the grid
+if the row and column spacings are different.)</p>
 <p>An <code class="docutils literal notranslate"><span class="pre">affine.Affine</span></code> instance can also be created from a
 <a class="reference external" href="https://github.com/aleaf/modflow-setup">Modflow-setup</a>
 grid JSON file via the <a class="reference internal" href="#mfobs.modflow.get_modelgrid_transform" title="mfobs.modflow.get_modelgrid_transform"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_modelgrid_transform()</span></code></a> function.</p>
@@ -224,7 +238,7 @@ being in layers 0, 1, 3, which would be misinterpreted as 0, 1, 2.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="mfobs.modflow.get_mf6_single_variable_obs">
-<span class="sig-prename descclassname"><span class="pre">mfobs.modflow.</span></span><span class="sig-name descname"><span class="pre">get_mf6_single_variable_obs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">perioddata</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model_output_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gwf_obs_input_file</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">variable</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">names_include_variable</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">abs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gwf_obs_block</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mfobs/modflow.html#get_mf6_single_variable_obs"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mfobs.modflow.get_mf6_single_variable_obs" title="Link to this definition"></a></dt>
+<span class="sig-prename descclassname"><span class="pre">mfobs.modflow.</span></span><span class="sig-name descname"><span class="pre">get_mf6_single_variable_obs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">perioddata</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model_output_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gwf_obs_input_file</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">variable</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">names_include_variable</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">enfore_absolute_values</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gwf_obs_block</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mfobs/modflow.html#get_mf6_single_variable_obs"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mfobs.modflow.get_mf6_single_variable_obs" title="Link to this definition"></a></dt>
 <dd><p>Read raw MODFLOW-6 observation output from csv table with
 times along the row axis and observations along the column axis. Reshape
 (stack) results to be n times x n sites rows, with a single observation value
@@ -247,6 +261,9 @@ Must have the following columns:</p>
 </tr>
 <tr class="row-odd"><td><p>end_datetime</p></td>
 <td><p>end date for each stress period</p></td>
+</tr>
+<tr class="row-even"><td><p>per</p></td>
+<td><p>modflow stress period</p></td>
 </tr>
 </tbody>
 </table>
@@ -276,7 +293,7 @@ By default, False, in which case the MODFLOW observation names are assumed
 to be the site numbers. Observation prefixes will be formulated from the
 MODFLOW names and variable.</p>
 </dd>
-<dt><strong>abs</strong><span class="classifier">bool, optional</span></dt><dd><p>Option to convert simulated values to absolute values. For example,
+<dt><strong>enfore_absolute_values</strong><span class="classifier">bool, optional</span></dt><dd><p>Option to convert simulated values to absolute values. For example,
 downstream-flow observations, which by convention are reported as 
 negative by MODFLOW 6, but will be compared to positive observed values.
 By default, True.</p>
@@ -332,7 +349,7 @@ steady-state and transient observations that may have the same timestamp.</p></l
 
 <dl class="py function">
 <dt class="sig sig-object py" id="mfobs.modflow.get_mf_gage_package_obs">
-<span class="sig-prename descclassname"><span class="pre">mfobs.modflow.</span></span><span class="sig-name descname"><span class="pre">get_mf_gage_package_obs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">perioddata</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gage_package_output_files</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gwf_obs_input_file</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">variable</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'flow'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">abs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mfobs/modflow.html#get_mf_gage_package_obs"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mfobs.modflow.get_mf_gage_package_obs" title="Link to this definition"></a></dt>
+<span class="sig-prename descclassname"><span class="pre">mfobs.modflow.</span></span><span class="sig-name descname"><span class="pre">get_mf_gage_package_obs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">perioddata</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gage_package_output_files</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gwf_obs_input_file</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">variable</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'flow'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">enfore_absolute_values</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mfobs/modflow.html#get_mf_gage_package_obs"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mfobs.modflow.get_mf_gage_package_obs" title="Link to this definition"></a></dt>
 <dd><p>Read raw MODFLOW gage package text file output with
 times along the row axis and observations along the column axis. Reshape
 (stack) results to be n times x n sites rows, with a single observation value
@@ -375,7 +392,7 @@ Multiple files will be concatenated into one output table.</p>
 </dd>
 <dt><strong>variable</strong><span class="classifier">str or sequence</span></dt><dd><p>Variable(s) to read from gage package output.</p>
 </dd>
-<dt><strong>abs</strong><span class="classifier">bool, optional</span></dt><dd><p>Option to convert simulated values to absolute values</p>
+<dt><strong>enfore_absolute_values</strong><span class="classifier">bool, optional</span></dt><dd><p>Option to convert simulated values to absolute values</p>
 </dd>
 </dl>
 </dd>
@@ -432,7 +449,9 @@ as a dependency or can be installed separately.</p>
 the first cell in the model, and any conversions of x, y
 coordinates to pixels will be relative to upper left corners.
 If shift_to_cell_centers=True, x,y points will be referenced
-to the nearest cell centers.</p>
+to the nearest cell centers. For a rotated grid, the shift
+is half a cell along the (rotated) column and row directions of the grid,
+so that the transform maps (col, row) = (0, 0) to the center of the first cell.</p>
 </dd>
 </dl>
 </dd>
@@ -502,16 +521,16 @@ which may include a variable at the end, delimited by a hyphen.
 Also split off any part of the string after a period (‘.’),
 for example index instance numbers appended by pandas.</p>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">get_site_no</span><span class="p">(</span><span class="s1">&#39;15266500&#39;</span><span class="p">)</span>
-<span class="go">&#39;15266500&#39;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">get_site_no</span><span class="p">(</span><span class="s1">&#39;15266500-flow&#39;</span><span class="p">)</span>
-<span class="go">&#39;15266500&#39;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">get_site_no</span><span class="p">(</span><span class="s1">&#39;bc-east-fork-s12-flow&#39;</span><span class="p">)</span>
-<span class="go">&#39;bc-east-fork-s12&#39;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">get_site_no</span><span class="p">(</span><span class="s1">&#39;bc-east-fork-s12&#39;</span><span class="p">,</span> <span class="n">obsprefix_includes_variable</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-<span class="go">&#39;bc-east-fork-s12&#39;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">get_site_no</span><span class="p">(</span><span class="s1">&#39;15266500.1&#39;</span><span class="p">)</span>
-<span class="go">&#39;15266500&#39;</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">get_site_no</span><span class="p">(</span><span class="s1">'15266500'</span><span class="p">)</span>
+<span class="go">'15266500'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">get_site_no</span><span class="p">(</span><span class="s1">'15266500-flow'</span><span class="p">)</span>
+<span class="go">'15266500'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">get_site_no</span><span class="p">(</span><span class="s1">'bc-east-fork-s12-flow'</span><span class="p">)</span>
+<span class="go">'bc-east-fork-s12'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">get_site_no</span><span class="p">(</span><span class="s1">'bc-east-fork-s12'</span><span class="p">,</span> <span class="n">obsprefix_includes_variable</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="go">'bc-east-fork-s12'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">get_site_no</span><span class="p">(</span><span class="s1">'15266500.1'</span><span class="p">)</span>
+<span class="go">'15266500'</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -635,7 +654,7 @@ and variables or sites along the column axis.</p>
 
   <div role="contentinfo">
     <p>
-      <span class="lastupdated">Last updated on Apr 24, 2025.
+      <span class="lastupdated">Last updated on Dec 10, 2026.
       </span></p>
   </div>
 
